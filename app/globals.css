@@ -95,8 +95,8 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   .rnlist .rn:hover .rl { transform: translateX(6px); }
 }
 @media (hover: none), (pointer: coarse) { .rn-card { display: none; } }
-.ring { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
-.ring:hover { transform: scale(1.05); }
+.story-btn { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.story-btn:hover { transform: scale(1.05); }
 @keyframes ringpulse { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
 @keyframes storyin { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 .soc .arr { transition: transform .3s ease; }

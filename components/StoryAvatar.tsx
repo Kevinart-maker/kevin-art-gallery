@@ -7,13 +7,70 @@ import { site, stories } from "@/lib/content";
 const DURATION = 4500;
 
 /**
+ * The ring around the photo, drawn as an SVG circle so it can break apart like Instagram's:
+ * the solid ring splits into uneven dashes, they shrink to dots while the ring turns
+ * (easing in and out, not a constant spin), then they grow back and close up again.
+ */
+function StoryRing({ size, play, seen, onDone }: { size: number; play: number; seen: boolean; onDone?: () => void }) {
+  const circle = useRef<SVGCircleElement>(null);
+  const r = size / 2 - 1.75;
+  const C = 2 * Math.PI * r;
+  useEffect(() => {
+    const el = circle.current;
+    if (!el || !play) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { onDone?.(); return; }
+    const N = 22, seg = C / N, dur = 1500;
+    const seed = Array.from({ length: N }, (_, i) => ({ a: Math.sin(i * 12.9898) * 0.5 + 0.5, b: Math.cos(i * 4.1414) * 0.5 + 0.5 }));
+    const io = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    let raf = 0; const t0 = performance.now();
+    const frame = (now: number) => {
+      const u = Math.min(1, (now - t0) / dur);
+      // how broken the ring is: 0 = solid, 1 = tiny dots. Breaks fast, closes slower.
+      const broken = u < 0.35 ? io(u / 0.35) : 1 - io((u - 0.35) / 0.65);
+      const parts: number[] = [];
+      for (let i = 0; i < N; i++) {
+        const wobble = 0.55 + 0.9 * (seed[i].a * (1 - u) + seed[i].b * u);   // uneven, and the unevenness drifts
+        const dash = Math.max(0.6, seg * (1 - broken * 0.92 * Math.min(1.25, wobble)));
+        parts.push(dash, Math.max(0, seg - dash));
+      }
+      el.style.strokeDasharray = parts.map((x) => x.toFixed(2)).join(" ");
+      el.style.strokeWidth = (2.5 - broken * 0.9).toFixed(2);
+      el.style.transform = `rotate(${(-90 + 300 * io(u)).toFixed(2)}deg)`;
+      if (u < 1) raf = requestAnimationFrame(frame);
+      else { el.style.strokeDasharray = ""; el.style.strokeWidth = "2.5"; el.style.transform = "rotate(-90deg)"; onDone?.(); }
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [play]);
+  const gid = "story-ring-grad";
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+      <defs>
+        <linearGradient id={gid} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#1d1d1f" />
+          <stop offset="0.55" stopColor="#6e6e73" />
+          <stop offset="1" stopColor="#1d1d1f" />
+        </linearGradient>
+      </defs>
+      <circle
+        ref={circle} cx={size / 2} cy={size / 2} r={r} fill="none" strokeLinecap="round" strokeWidth={2.5}
+        stroke={seen ? "#d2d2d7" : `url(#${gid})`}
+        style={{ transformOrigin: "50% 50%", transform: "rotate(-90deg)", transition: "stroke .3s ease" }}
+      />
+    </svg>
+  );
+}
+
+/**
  * Profile photo with Instagram-style stories.
  * Ring: dashed and spinning on first load, then solid; grey once watched.
  * Viewer: tap right/left, swipe left/right, swipe down to close, hold to pause,
  * arrow keys and Escape on a keyboard.
  */
 export default function StoryAvatar({ size = 60 }: { size?: number }) {
-  const [loaded, setLoaded] = useState(false);
+  const [ringPlay, setRingPlay] = useState(0);
+  const opening = useRef(false);
   const [seen, setSeen] = useState(false);
   const [open, setOpen] = useState(false);
   const [i, setI] = useState(0);
@@ -25,7 +82,8 @@ export default function StoryAvatar({ size = 60 }: { size?: number }) {
   const opener = useRef<HTMLButtonElement>(null);
   const n = stories.length;
 
-  useEffect(() => { const t = setTimeout(() => setLoaded(true), 1600); return () => clearTimeout(t); }, []);
+  // play the ring once when the page loads
+  useEffect(() => { const t = setTimeout(() => setRingPlay(1), 250); return () => clearTimeout(t); }, []);
 
   const close = useCallback(() => { setOpen(false); setSeen(true); setDrag({ x: 0, y: 0, axis: null }); opener.current?.focus(); }, []);
   const go = useCallback((d: number) => {
@@ -96,17 +154,6 @@ export default function StoryAvatar({ size = 60 }: { size?: number }) {
     }
   };
 
-  const ring: React.CSSProperties = seen
-    ? { background: "#d2d2d7" }
-    : loaded
-      ? { background: "conic-gradient(from 210deg,#1d1d1f,#86868b,#1d1d1f)", animation: "ringpulse .5s cubic-bezier(.3,1.5,.5,1) both" }
-      : {
-          background: "repeating-conic-gradient(#1d1d1f 0deg 20deg, transparent 20deg 30deg)",
-          WebkitMask: `radial-gradient(circle, transparent ${size / 2 - 3}px, #000 ${size / 2 - 2.5}px)`,
-          mask: `radial-gradient(circle, transparent ${size / 2 - 3}px, #000 ${size / 2 - 2.5}px)`,
-          animation: "spin 1.1s linear infinite",
-        };
-
   const pulled = drag.axis === "y" ? Math.min(1, drag.y / 400) : 0;
   const dragging = !!drag.axis;
 
@@ -114,12 +161,18 @@ export default function StoryAvatar({ size = 60 }: { size?: number }) {
     <>
       <button
         ref={opener}
-        className="ring"
-        onClick={() => { p.current = 0; setI(0); setOpen(true); }}
+        className="story-btn"
+        onClick={() => {
+          // like Instagram: the ring "loads" for a moment, then the story opens
+          if (opening.current) return;
+          opening.current = true;
+          setRingPlay((x) => x + 1);
+          setTimeout(() => { opening.current = false; p.current = 0; setI(0); setOpen(true); }, 650);
+        }}
         aria-label={`View ${site.name}'s stories`}
-        style={{ position: "relative", width: size, height: size, flex: "none", padding: 3, border: "none", borderRadius: "50%", background: "transparent", cursor: "pointer" }}
+        style={{ position: "relative", width: size, height: size, flex: "none", padding: 4, border: "none", borderRadius: "50%", background: "transparent", cursor: "pointer" }}
       >
-        <span aria-hidden="true" style={{ position: "absolute", inset: 0, borderRadius: "50%", ...ring }} />
+        <StoryRing size={size} play={ringPlay} seen={seen} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={site.avatar} alt={site.name} style={{ position: "relative", display: "block", width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover", border: "2px solid #fff" }} />
       </button>

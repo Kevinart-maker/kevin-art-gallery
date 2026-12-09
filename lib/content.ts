@@ -46,7 +46,7 @@ export const pieces: Piece[] = [
 export const work = [
   { name: "Tachy", note: "Founder" },
   { name: "Clabed", note: "Software engineer" },
-  { name: "Madestays", note: "Full-stack developer" },
+  { name: "Madestays", note: "Software engineer" },
 ];
 
 export const writing = [

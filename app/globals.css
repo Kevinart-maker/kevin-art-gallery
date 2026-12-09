@@ -31,7 +31,7 @@ body {
   background: #fff;
   color: var(--ink);
   font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.04em;
+  letter-spacing: normal; /* same as the old portfolio: body text untouched, headings at -0.02em */
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--ink); text-decoration: none; }
@@ -43,13 +43,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-radius: 6px;
 }
 
+h1, h2, h3 { letter-spacing: -0.02em; }
+
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .btn-reset { all: unset; cursor: pointer; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* list sections (Work, Writing, Newsletter) */
 .split { display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 32px 0 64px; border-top: 1px solid var(--line); }
-.split > h2 { flex: 1 1 200px; margin: 10px 0 0; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: -0.02em; }
+.split > h2 { flex: 1 1 200px; margin: 10px 0 0; font-size: 13px; font-weight: 500; color: var(--muted); }
 .split > div { flex: 999 1 560px; min-width: 0; }
 .row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 

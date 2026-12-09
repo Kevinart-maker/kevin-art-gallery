@@ -41,7 +41,7 @@ export default function Home() {
               <div style={{ marginTop: 1, fontSize: 14, color: "#6e6e73" }}>{site.role}</div>
             </div>
           </div>
-          <h1 style={{ margin: 0, maxWidth: 520, fontSize: 18, lineHeight: 1.45, fontWeight: 500, letterSpacing: "-0.03em" }}>
+          <h1 style={{ margin: 0, maxWidth: 520, fontSize: 18, lineHeight: 1.45, fontWeight: 500, letterSpacing: "-0.02em" }}>
             <Words />
           </h1>
         </section>

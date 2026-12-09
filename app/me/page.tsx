@@ -26,7 +26,7 @@ export default function Me() {
             <div style={{ marginTop: 1, fontSize: 14, color: "#6e6e73" }}>{site.role}, {site.age}</div>
           </div>
         </div>
-        <p style={{ margin: "28px 0 0", fontSize: 18, lineHeight: 1.5, fontWeight: 500, letterSpacing: "-0.03em" }}>
+        <p style={{ margin: "28px 0 0", fontSize: 18, lineHeight: 1.5, fontWeight: 500, letterSpacing: "-0.02em" }}>
           I&apos;m {site.age} and I build software. I&apos;m also a huge science nerd, and physics is the part that speaks to me most.
         </p>
         <p style={{ margin: "14px 0 0", fontSize: 16, lineHeight: 1.6, color: "#424245" }}>

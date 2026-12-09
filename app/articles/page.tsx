@@ -12,7 +12,7 @@ export default function ArticlesPage() {
   return (
     <SubPage>
       <section style={{ paddingTop: 48, maxWidth: 640 }}>
-        <h1 style={{ margin: 0, fontSize: 18, fontWeight: 500, letterSpacing: "-0.03em" }}>Writing</h1>
+        <h1 style={{ margin: 0, fontSize: 18, fontWeight: 500, letterSpacing: "-0.02em" }}>Writing</h1>
         <p style={{ margin: "6px 0 0", fontSize: 16, lineHeight: 1.5, color: "#6e6e73" }}>Interactions, written up. Some of them you can play with as you read.</p>
         <div style={{ marginTop: 40, borderTop: "1px solid #e5e5ea" }}>
           {articles.map((a) => (

@@ -61,7 +61,7 @@ export default function TachyCaseStudy() {
         <header id="overview" data-chapter="Overview" className="flex flex-col gap-[8px] mb-[8px]" style={{ scrollMarginTop: 72 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/Tachy_Favicon.svg" alt="" className="w-[40px] h-[40px] mb-[8px]" />
-          <h1 className="text-[16px] font-medium tracking-[-0.04em] text-[#1d1d1f]">Tachy</h1>
+          <h1 className="text-[16px] font-medium tracking-[-0.02em] text-[#1d1d1f]">Tachy</h1>
           <p className="text-[14px] text-foreground opacity-80 font-sans flex gap-4 items-center">
             <span>Invoicing for freelancers</span> <span>·</span>
             <a

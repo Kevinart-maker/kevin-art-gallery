@@ -96,10 +96,6 @@ export default function TachyCaseStudy() {
               <dt className="text-[#6e6e73]">Team</dt>
               <dd className="text-foreground">Kevin and Solomon (co-founder)</dd>
             </div>
-            <div className="flex flex-col gap-[2px]">
-              <dt className="text-[#6e6e73]">Timeline</dt>
-              <dd className="text-foreground">February 2026 to now</dd>
-            </div>
           </dl>
         </div>
 

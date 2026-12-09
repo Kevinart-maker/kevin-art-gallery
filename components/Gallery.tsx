@@ -58,12 +58,26 @@ const sets: Record<"projects" | "interactions", Item[]> = {
   })),
 };
 
-// 3D slot for an offset from the current piece: 0 = back wall, + = right wall, - = left wall
-function slot(o: number) {
-  if (o === 0) return "translate3d(0px,-60px,-398px) rotateY(0deg) scale(1)";
-  const s = o < 0 ? -1 : 1, k = Math.abs(o);
-  const z = k === 1 ? -100 : k === 2 ? 470 : 760;
-  return `translate3d(${s * 558}px,-50px,${z}px) rotateY(${s < 0 ? 90 : -90}deg) scale(.75)`;
+// Where a piece sits for a (fractional) offset from the current one.
+// 0 = back wall, +1 = right wall, -1 = left wall, ±2 further along the side walls.
+// Between the back wall and a side wall the piece lifts toward you and shrinks a little,
+// so it never passes through a wall.
+const easeIO = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+function pose(o: number) {
+  const s = o < 0 ? -1 : 1, a = Math.abs(o);
+  if (a <= 1) {
+    const u = a, lift = Math.sin(Math.PI * u);
+    const x = s * 558 * u - s * 120 * lift;
+    const z = -398 + (298 * u) + 300 * lift;
+    const y = -60 + 10 * u;
+    const rot = -s * 90 * u;
+    const sc = (1 - 0.25 * u) * (1 - 0.32 * lift);
+    return { t: `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`, op: 1 };
+  }
+  const u = Math.min(a - 1, 2);           // slide along the side wall
+  const z = -100 + 570 * Math.min(u, 1) + 290 * Math.max(0, u - 1);
+  const op = a <= 2 ? 1 : Math.max(0, 1 - (a - 2) / 0.6);
+  return { t: `translate3d(${s * 558}px,-50px,${z.toFixed(1)}px) rotateY(${-s * 90}deg) scale(.75)`, op };
 }
 
 const plane = (extra: React.CSSProperties): React.CSSProperties => ({ position: "absolute", ...extra });
@@ -71,24 +85,41 @@ const strip = (left: string): React.CSSProperties => ({ position: "absolute", le
 
 export default function Gallery() {
   const [tab, setTab] = useState<"projects" | "interactions">("projects");
-  const [idx, setIdx] = useState(0);
-  const startX = useRef<number | null>(null);
+  const [p, setP] = useState(0);           // continuous position, 3.4 = between pieces 3 and 4
+  const pRef = useRef(0);
+  const raf = useRef(0);
+  const drag = useRef<{ x: number; p0: number; moving: boolean } | null>(null);
   const swiped = useRef(false);
   // shrink the whole room on narrow screens so both walls stay visible
   const [scale, setScale] = useState(1);
   useEffect(() => {
     const fit = () => setScale(Math.min(1, window.innerWidth / 1000));
     fit(); window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
+    return () => { window.removeEventListener("resize", fit); cancelAnimationFrame(raf.current); };
   }, []);
 
   const items = sets[tab];
   const n = items.length;
-  const cur = items[Math.min(idx, n - 1)];
-  const go = (d: number) => setIdx((i) => ((i + d) % n + n) % n);
-  const off = (i: number) => { let o = ((i - idx) % n + n) % n; if (o > n / 2) o -= n; return o; };
+  const wrap = (x: number) => ((x % n) + n) % n;
+  const idx = wrap(Math.round(p));
+  const cur = items[idx];
+  const setPos = (v: number) => { pRef.current = v; setP(v); };
+  const animateTo = (target: number, ms = 1100) => {
+    cancelAnimationFrame(raf.current);
+    const from = pRef.current, start = performance.now();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setPos(target); return; }
+    const step = (now: number) => {
+      const k = Math.min(1, (now - start) / ms);
+      setPos(from + (target - from) * easeIO(k));
+      if (k < 1) raf.current = requestAnimationFrame(step);
+    };
+    raf.current = requestAnimationFrame(step);
+  };
+  const go = (d: number) => { if (n > 1) animateTo(Math.round(pRef.current) + d); };
+  const off = (i: number) => { let o = wrap(i - p); if (o > n / 2) o -= n; return o; };
   const guard = (e: React.MouseEvent) => { if (swiped.current) { e.preventDefault(); swiped.current = false; } };
-  const switchTab = (t: "projects" | "interactions") => { setTab(t); setIdx(0); };
+  const switchTab = (t: "projects" | "interactions") => { cancelAnimationFrame(raf.current); setTab(t); setPos(0); };
+  const dragPx = 420 * scale;   // finger travel for one piece
 
   const tabStyle = (on: boolean): React.CSSProperties => ({ border: "none", cursor: "pointer", padding: "7px 14px", borderRadius: 999, fontSize: 14, background: on ? "#1d1d1f" : "#f5f5f7", color: on ? "#fff" : "#6e6e73" });
 
@@ -106,12 +137,23 @@ export default function Gallery() {
 
       <div
         aria-label="Gallery"
-        onPointerDown={(e) => { startX.current = e.clientX; swiped.current = false; }}
-        onPointerUp={(e) => {
-          if (startX.current == null) return;
-          const dx = e.clientX - startX.current; startX.current = null;
-          if (Math.abs(dx) > 40 && n > 1) { swiped.current = true; go(dx < 0 ? 1 : -1); }
+        onPointerDown={(e) => { if (n < 2) return; cancelAnimationFrame(raf.current); drag.current = { x: e.clientX, p0: pRef.current, moving: false }; swiped.current = false; }}
+        onPointerMove={(e) => {
+          const d = drag.current; if (!d) return;
+          const dx = e.clientX - d.x;
+          if (!d.moving && Math.abs(dx) > 6) { d.moving = true; e.currentTarget.setPointerCapture(e.pointerId); }
+          if (d.moving) setPos(d.p0 - dx / dragPx);
         }}
+        onPointerUp={(e) => {
+          const d = drag.current; drag.current = null; if (!d) return;
+          if (!d.moving) { if (Math.round(pRef.current) !== pRef.current) animateTo(Math.round(pRef.current)); return; }
+          swiped.current = true;
+          const dx = e.clientX - d.x;
+          let target = Math.round(pRef.current);
+          if (target === Math.round(d.p0) && Math.abs(dx) > 40) target += dx < 0 ? 1 : -1;
+          animateTo(target, 700);
+        }}
+        onPointerCancel={() => { drag.current = null; animateTo(Math.round(pRef.current), 500); }}
         style={{ position: "relative", height: Math.round(300 + 460 * scale), marginTop: -20, overflow: "hidden", touchAction: "pan-y", cursor: n > 1 ? "grab" : "default", userSelect: "none", animation: "fadein 1.4s ease .2s both" }}
       >
         <div style={{ position: "absolute", inset: `${-((1 / scale - 1) / 2) * 100}%`, perspective: 900, perspectiveOrigin: "50% 50%", transform: `scale(${scale})` }}>
@@ -125,20 +167,19 @@ export default function Gallery() {
           </div>
 
           {items.map((it, i) => {
-            const o = off(i), hidden = Math.abs(o) >= 3;
+            const o = off(i), ps = pose(o), center = Math.abs(o) < 0.5;
             return (
               <div
                 key={tab + it.key}
-                onClick={() => { if (o !== 0) setIdx(i); }}
+                onClick={() => { if (!center && !swiped.current) animateTo(Math.round(pRef.current) + Math.round(o)); }}
                 style={{
                   position: "absolute", left: -380, top: -265, width: 760, height: 530, background: "#f5f5f7",
                   boxShadow: "0 2px 4px rgba(0,0,0,.06), 0 40px 80px rgba(0,0,0,.14)", overflow: "hidden", cursor: "pointer",
-                  transition: hidden ? "none" : "transform 1.2s cubic-bezier(.65,0,.35,1), opacity .8s ease",
-                  transform: slot(o), opacity: hidden ? 0 : 1,
+                  transform: ps.t, opacity: ps.op, visibility: ps.op === 0 ? "hidden" : "visible", willChange: "transform",
                 }}
               >
                 {it.render}
-                {o === 0 && <CtaLink ariaLabel={`${it.cta}: ${it.title}`} style={{ position: "absolute", inset: 0, cursor: "pointer" }} />}
+                {center && Math.abs(o) < 0.05 && <CtaLink ariaLabel={`${it.cta}: ${it.title}`} style={{ position: "absolute", inset: 0, cursor: "pointer" }} />}
               </div>
             );
           })}

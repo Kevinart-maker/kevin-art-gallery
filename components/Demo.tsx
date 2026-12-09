@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { memo, useRef, useState } from "react";
 import type { DemoKind } from "@/lib/content";
 
 const card: React.CSSProperties = {
@@ -26,7 +26,7 @@ function Row({ dark }: { dark: boolean }) {
 }
 
 /** A 400x280 interaction. `live` makes it playable; otherwise it loops on its own. */
-export default function Demo({ kind, live = false }: { kind: DemoKind; live?: boolean }) {
+function Demo({ kind, live = false }: { kind: DemoKind; live?: boolean }) {
   const [on, setOn] = useState(false);
   const [done, setDone] = useState(false);
   const [v, setV] = useState(0.6);
@@ -154,3 +154,5 @@ export default function Demo({ kind, live = false }: { kind: DemoKind; live?: bo
     </div>
   );
 }
+
+export default memo(Demo);

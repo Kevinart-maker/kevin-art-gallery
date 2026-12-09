@@ -43,10 +43,7 @@ export default function Me() {
         <h2 style={label}>Find me</h2>
         {socials.map((s) => (
           <a key={s.name} className="soc" href={s.href} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, minHeight: 52, padding: "0 12px", margin: "0 -12px", borderRadius: 12, color: "#1d1d1f", transition: "background .2s ease", borderTop: s.top ? "none" : "1px solid #f0f0f2" }}>
-            <span style={{ display: "flex", alignItems: "baseline", gap: 10, minWidth: 0 }}>
-              <span style={s.top ? { fontSize: 20, fontWeight: 600 } : { fontSize: 15, fontWeight: 500 }}>{s.name}</span>
-              <span style={{ fontSize: 14, color: "#6e6e73", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.handle}</span>
-            </span>
+            <span style={s.top ? { fontSize: 20, fontWeight: 600 } : { fontSize: 15, fontWeight: 500 }}>{s.name}</span>
             <span style={{ display: "flex", alignItems: "center", gap: 10, flex: "none" }}>
               {s.top && <span style={{ fontSize: 12, color: "#6e6e73" }}>Most active</span>}
               <svg className="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg>

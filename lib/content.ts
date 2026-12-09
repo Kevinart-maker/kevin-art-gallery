@@ -55,9 +55,15 @@ export const pieces: Piece[] = [
   { slug: "overnight-feed", kind: "feed", title: "Overnight feed", desc: "What your agent did while you slept.", year: 2026 },
 ];
 
-export const work = [
-  { name: "Tachy", note: "Founder" },
-  { name: "Clabed", note: "Software engineer" },
+export type WorkItem = {
+  name: string;
+  note: string;
+  href?: string;
+};
+
+export const work: WorkItem[] = [
+  { name: "Tachy", note: "Founder", href: "/projects/tachy" },
+  { name: "Clabed", note: "Design engineer" },
   { name: "Madestays", note: "Software engineer" },
 ];
 
@@ -67,8 +73,8 @@ export const socials = [
   { name: "X", handle: "@odeyemikevin", href: "https://x.com/odeyemikevin", top: true },
   { name: "LinkedIn", handle: "odeyemikevin", href: "https://www.linkedin.com/in/odeyemikevin" },
   { name: "GitHub", handle: "kevinart-maker", href: "https://github.com/kevinart-maker" },
-  { name: "Instagram", handle: "[your handle]", href: "#" }, // TODO
-  { name: "TikTok", handle: "[your handle]", href: "#" }, // TODO
+  { name: "Instagram", handle: "@kevinodeyemi", href: "https://www.instagram.com/kevinodeyemi" },
+  { name: "TikTok", handle: "@odeyemikevin", href: "https://www.tiktok.com/@odeyemikevin" },
 ];
 
 export const podcast = {

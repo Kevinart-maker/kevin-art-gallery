@@ -53,9 +53,19 @@ export default function Home() {
         <section className="split">
           <h2>Work</h2>
           <div>
-            {work.map((w) => (
-              <div key={w.name} className="row"><span style={{ fontWeight: 500 }}>{w.name}</span><span style={{ color: "#6e6e73" }}>{w.note}</span></div>
-            ))}
+            {work.map((w) =>
+              w.href ? (
+                <Link key={w.name} href={w.href} className="row" style={{ color: "#1d1d1f" }}>
+                  <span style={{ fontWeight: 500 }}>{w.name}</span>
+                  <span style={{ color: "#6e6e73" }}>{w.note}</span>
+                </Link>
+              ) : (
+                <div key={w.name} className="row">
+                  <span style={{ fontWeight: 500 }}>{w.name}</span>
+                  <span style={{ color: "#6e6e73" }}>{w.note}</span>
+                </div>
+              )
+            )}
           </div>
         </section>
 

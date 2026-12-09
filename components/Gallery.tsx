@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Demo from "./Demo";
 import LoopVideo from "./LoopVideo";
 import { pieces, projects, pad } from "@/lib/content";
@@ -95,6 +95,11 @@ const strip = (left: string): React.CSSProperties => ({ position: "absolute", le
 
 export default function Gallery() {
   const [tab, setTab] = useState<"projects" | "interactions">("projects");
+  const tabRef = useRef(tab);
+  tabRef.current = tab;
+  const tabRefs = useRef<Record<"projects" | "interactions", HTMLButtonElement | null>>({ projects: null, interactions: null });
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+  const [pillReady, setPillReady] = useState(false);
   const [p, setP] = useState(0);           // continuous position, 3.4 = between pieces 3 and 4
   const pRef = useRef(0);
   const raf = useRef(0);
@@ -106,6 +111,38 @@ export default function Gallery() {
     const fit = () => setScale(Math.min(1, window.innerWidth / 1000));
     fit(); window.addEventListener("resize", fit);
     return () => { window.removeEventListener("resize", fit); cancelAnimationFrame(raf.current); };
+  }, []);
+
+  const measurePill = (t: "projects" | "interactions") => {
+    const el = tabRefs.current[t];
+    if (!el) return;
+    const left = el.offsetLeft;
+    const width = el.offsetWidth;
+    setPill((prev) => (prev && prev.left === left && prev.width === width ? prev : { left, width }));
+  };
+
+  useLayoutEffect(() => {
+    measurePill(tab);
+  }, [tab]);
+
+  useEffect(() => {
+    let active = true;
+    const frame = requestAnimationFrame(() => {
+      if (active) setPillReady(true);
+    });
+    const ro = new ResizeObserver(() => {
+      if (active) measurePill(tabRef.current);
+    });
+    if (tabRefs.current.projects) ro.observe(tabRefs.current.projects);
+    if (tabRefs.current.interactions) ro.observe(tabRefs.current.interactions);
+    document.fonts?.ready.then(() => {
+      if (active) measurePill(tabRef.current);
+    });
+    return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    };
   }, []);
 
   const items = sets[tab];
@@ -128,10 +165,25 @@ export default function Gallery() {
   const go = (d: number) => { if (n > 1) animateTo(Math.round(pRef.current) + d); };
   const off = (i: number) => { let o = wrap(i - p); if (o > n / 2) o -= n; return o; };
   const guard = (e: React.MouseEvent) => { if (swiped.current) { e.preventDefault(); swiped.current = false; } };
-  const switchTab = (t: "projects" | "interactions") => { cancelAnimationFrame(raf.current); setTab(t); setPos(0); };
+  const switchTab = (t: "projects" | "interactions") => {
+    cancelAnimationFrame(raf.current);
+    setTab(t);
+    setPos(0);
+  };
   const dragPx = 420 * scale;   // finger travel for one piece
 
-  const tabStyle = (on: boolean): React.CSSProperties => ({ border: "none", cursor: "pointer", padding: "7px 14px", borderRadius: 999, fontSize: 14, background: on ? "#1d1d1f" : "#f5f5f7", color: on ? "#fff" : "#6e6e73" });
+  const tabStyle = (on: boolean): React.CSSProperties => ({
+    position: "relative",
+    zIndex: 1,
+    border: "none",
+    cursor: "pointer",
+    padding: "6px 14px",
+    borderRadius: 999,
+    fontSize: 14,
+    background: !pill && on ? "#1d1d1f" : "transparent",
+    color: on ? "#fff" : "#6e6e73",
+    transition: "color 200ms ease-out",
+  });
 
   const CtaLink = ({ children, style, ariaLabel }: { children?: React.ReactNode; style: React.CSSProperties; ariaLabel?: string }) =>
     cur.external
@@ -140,9 +192,28 @@ export default function Gallery() {
 
   return (
     <section id="gallery" style={{ position: "relative" }}>
-      <div role="tablist" aria-label="Show" style={{ display: "flex", justifyContent: "center", gap: 4, position: "relative", zIndex: 3 }}>
-        <button role="tab" aria-selected={tab === "projects"} onClick={() => switchTab("projects")} style={tabStyle(tab === "projects")}>Projects</button>
-        <button role="tab" aria-selected={tab === "interactions"} onClick={() => switchTab("interactions")} style={tabStyle(tab === "interactions")}>Interactions</button>
+      <div style={{ display: "flex", justifyContent: "center", position: "relative", zIndex: 3 }}>
+        <div role="tablist" aria-label="Show" style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 2, padding: 3, borderRadius: 999, background: "#f5f5f7" }}>
+          {pill && (
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: 3,
+                bottom: 3,
+                left: 0,
+                width: pill.width,
+                borderRadius: 999,
+                background: "#1d1d1f",
+                pointerEvents: "none",
+                transform: `translateX(${pill.left}px)`,
+                transition: pillReady ? "transform 220ms ease-out, width 220ms ease-out" : "none",
+              }}
+            />
+          )}
+          <button ref={(el) => { tabRefs.current.projects = el; }} role="tab" aria-selected={tab === "projects"} onClick={() => switchTab("projects")} style={tabStyle(tab === "projects")}>Projects</button>
+          <button ref={(el) => { tabRefs.current.interactions = el; }} role="tab" aria-selected={tab === "interactions"} onClick={() => switchTab("interactions")} style={tabStyle(tab === "interactions")}>Interactions</button>
+        </div>
       </div>
 
       <div

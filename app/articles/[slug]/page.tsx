@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { articles, getArticle } from "@/data/articles";
 import { articleBodies } from "@/components/articles/registry";
 import { FadeIn } from "@/components/articles/FadeIn";
-import SubPage from "@/components/SubPage";
+import ReadingLayout from "@/components/ReadingLayout";
 
 export const dynamicParams = false;
 
@@ -43,11 +43,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!article || !Body) notFound();
 
   return (
-    <SubPage back={{ href: "/articles", label: "Writing" }}>
-      <FadeIn className="pt-[32px]">
-        <article className="max-w-[640px]">
-          <header className="flex flex-col gap-[8px] mb-[8px]">
-            <h1 className="text-[32px] leading-[1.15] font-semibold tracking-[-0.04em] text-[#1d1d1f]">{article.title}</h1>
+    <ReadingLayout
+      back={{ href: "/articles", label: "Writing" }}
+      othersLabel="Other articles"
+      others={articles.map((a) => ({ href: `/articles/${a.slug}`, title: a.title, desc: a.date, current: a.slug === slug }))}
+    >
+      <FadeIn>
+        <article>
+          <header id="intro" data-chapter="Intro" className="flex flex-col gap-[8px] mb-[8px]" style={{ scrollMarginTop: 72 }}>
+            <h1 className="text-[16px] font-medium tracking-[-0.04em] text-[#1d1d1f]">
+              {article.title} <span className="text-[#86868b] font-normal">({article.dateISO.slice(0, 4)})</span>
+            </h1>
+            <p className="text-[16px] leading-[1.5] text-[#6e6e73]">{article.excerpt}</p>
             <p className="text-[14px] text-[#6e6e73]">
               <time dateTime={article.dateISO}>{article.date}</time>
               {" · "}
@@ -59,6 +66,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <Body />
         </article>
       </FadeIn>
-    </SubPage>
+    </ReadingLayout>
   );
 }

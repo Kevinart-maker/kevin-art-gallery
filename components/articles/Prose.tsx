@@ -5,9 +5,13 @@ import { cn } from "@/lib/utils";
  * 16px body, black/white headings), with a longer line-height for reading.
  */
 
-export function H2({ children }: { children: React.ReactNode }) {
+const slug = (n: React.ReactNode): string =>
+  (Array.isArray(n) ? n.map(slug).join(" ") : typeof n === "string" || typeof n === "number" ? String(n) : "")
+    .toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export function H2({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
-    <h2 className="text-[18px] font-semibold font-sans mt-[48px] mb-[12px] tracking-[-0.01em]">
+    <h2 id={id ?? slug(children)} style={{ scrollMarginTop: 72 }} className="text-[18px] font-semibold font-sans mt-[48px] mb-[12px] tracking-[-0.01em]">
       {children}
     </h2>
   );

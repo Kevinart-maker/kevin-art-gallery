@@ -24,7 +24,7 @@ export default async function ProcessPage({ params }: { params: Promise<{ slug: 
   const sections = w?.sections ?? [{ id: "soon", label: "Write-up coming soon" }];
 
   return (
-    <div style={{ maxWidth: 1240, margin: "0 auto", padding: "72px 32px 0", display: "flex", flexWrap: "wrap", gap: "48px 64px", alignItems: "flex-start" }}>
+    <div className="reading" style={{ maxWidth: 1240, margin: "0 auto", padding: "72px 32px 0", display: "flex", flexWrap: "wrap", gap: "48px 64px", alignItems: "flex-start" }}>
       <Chapters sections={sections} />
 
       <main style={{ flex: "999 1 480px", minWidth: 0, maxWidth: 560 }}>

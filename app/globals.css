@@ -68,12 +68,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .piece:hover .pt { color: var(--ink) !important; }
 .piece:hover .pd { color: var(--ink-2) !important; }
 .toc-m { display: none; }
+.back-m { display: none; }
 .toc-m .card { opacity: 0; pointer-events: none; transform: translate(8px, -50%); transition: opacity .25s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
 .toc-m:focus-within .card { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
 .toc-m .rail { transition: opacity .2s ease; }
 .toc-m:focus-within .rail { opacity: 0; }
 @media (max-width: 1080px) {
   .toc-m { display: block; }
+  .back-m { display: inline-flex; flex: 1 1 100%; margin: 0 0 -24px; }
+  .reading { padding-left: 24px !important; padding-right: 44px !important; padding-top: 24px !important; }
   .side-l { display: none; }
   .side-r { position: static; flex: 1 1 100%; order: 3; border-top: 1px solid var(--line); padding-top: 32px; }
 }

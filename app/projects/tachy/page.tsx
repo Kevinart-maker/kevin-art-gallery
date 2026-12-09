@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import SubPage from "@/components/SubPage";
+import ReadingLayout from "@/components/ReadingLayout";
+import { projects } from "@/lib/content";
 import { FadeIn } from "@/components/articles/FadeIn";
 import { H2, P, Strong, A } from "@/components/articles/Prose";
 import { TachyFrame } from "@tachy/embed/TachyFrame";
@@ -48,15 +49,19 @@ const numbers = [
 
 export default function TachyCaseStudy() {
   return (
-    <SubPage>
-    <FadeIn className="flex flex-col gap-[32px] pt-[32px]">
+    <ReadingLayout
+      back={{ href: "/", label: "Return" }}
+      othersLabel="Other projects"
+      others={projects.map((p) => ({ href: p.href, title: p.title, desc: p.meta, current: p.href === "/projects/tachy" }))}
+    >
+    <FadeIn className="flex flex-col gap-[32px]">
 
       <article className="flex flex-col">
-        <div className="max-w-[640px]">
-        <header className="flex flex-col gap-[8px] mb-[8px]">
+        <div>
+        <header id="overview" data-chapter="Overview" className="flex flex-col gap-[8px] mb-[8px]" style={{ scrollMarginTop: 72 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/Tachy_Favicon.svg" alt="" className="w-[40px] h-[40px] mb-[8px]" />
-          <h1 className="text-[32px] leading-[1.15] font-semibold tracking-[-0.04em] text-[#1d1d1f]">Tachy</h1>
+          <h1 className="text-[16px] font-medium tracking-[-0.04em] text-[#1d1d1f]">Tachy</h1>
           <p className="text-[14px] text-foreground opacity-80 font-sans flex gap-4 items-center">
             <span>Invoicing for freelancers</span> <span>·</span>
             <a
@@ -96,13 +101,13 @@ export default function TachyCaseStudy() {
         {screens.map((s) => (
           <figure key={s.screen} className="flex flex-col gap-[16px] mt-[24px] mb-[32px]">
             <TachyFrame screen={s.screen} title={`Tachy ${s.title}`} height={s.height} />
-            <figcaption className="max-w-[640px] text-[16px] leading-[1.7] font-sans">
+            <figcaption className="text-[16px] leading-[1.7] font-sans">
               <Strong>{s.title}.</Strong> {s.decision}
              </figcaption>
           </figure>
         ))}
 
-        <div className="max-w-[640px]">
+        <div>
         <H2>The numbers</H2>
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-[8px] mb-[16px]">
           {numbers.map((n) => (
@@ -121,6 +126,6 @@ export default function TachyCaseStudy() {
         </div>
       </article>
     </FadeIn>
-    </SubPage>
+    </ReadingLayout>
   );
 }

@@ -1,4 +1,20 @@
+@import "tailwindcss";
+
+/* dark: utilities only apply with a .dark class (the site is light-only), never from the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #1d1d1f;
+  --color-border: #e5e5ea;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-geist: var(--font-geist);
+}
+
+/* font variables the ported Tachy demo and articles expect */
 :root {
+  --font-instrument-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-instrument-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --ink: #1d1d1f;
   --ink-2: #424245;
   --muted: #6e6e73;
@@ -84,3 +100,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @keyframes feed { 0%,20% { transform: translateY(0); } 35%,55% { transform: translateY(-56px); } 70%,100% { transform: translateY(-112px); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes wave { 0%,100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+
+/* Tachy demos (ported): light-only, shown full-page inside iframes on the case study */
+.tachy-demo { color-scheme: light; color: #000000; font-family: "Instrument Sans", Arial, Helvetica, sans-serif; letter-spacing: normal; }
+.tachy-demo-page { position: fixed; inset: 0; z-index: 2147483647; background: #E4E4E4; overflow: auto; }
+.tachy-demo :is(h1, h2, h3, h4, h5, h6) { color: inherit; }

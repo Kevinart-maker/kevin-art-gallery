@@ -17,6 +17,25 @@ npm run dev
 - **New interaction:** add it to `pieces` in `lib/content.ts`, then add its looping and live versions in `components/Demo.tsx`.
 - **New write-up:** copy the `payment-approval` entry in `components/process/writeups.tsx`. Pieces without a write-up show "Write-up coming soon".
 
+## Newsletter
+
+`app/actions/subscribe.ts` adds the email to Loops and sends the welcome email (`emails/WelcomeEmail.tsx`) through Resend from hello@kevinodeyemi.com. Set these in Vercel (Project, Settings, Environment Variables):
+
+- `LOOPS_API_KEY`
+- `RESEND_API_KEY`
+
+Without them the form still works but only logs the email.
+
+## Articles
+
+- List and metadata: `data/articles.ts`
+- Body of each article: `components/articles/<slug>/Article.tsx`, registered in `components/articles/registry.ts`
+- Typography helpers (H2, P, Figure, Cite...): `components/articles/Prose.tsx`. Live embeds: `LiveFrame.tsx`.
+
+## Tachy case study
+
+`app/projects/tachy` with the real Tachy UI on sample data in `components/tachy-app`, shown full page at `/projects/tachy/demo/<screen>` and framed on the case study.
+
 ## How it works
 
 - `components/Gallery.tsx`: the CSS 3D room. Current piece on the back wall, next ones on the right wall, previous on the left. Swipe, drag, arrows, or click a wall piece. Clicking the centre piece opens its page. It scales down on narrow screens.

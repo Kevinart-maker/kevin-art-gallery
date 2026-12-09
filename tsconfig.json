@@ -25,6 +25,9 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@tachy/*": [
+        "./components/tachy-app/*"
       ]
     }
   },

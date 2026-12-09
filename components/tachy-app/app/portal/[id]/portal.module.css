@@ -1,0 +1,366 @@
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  width: 100%;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 48px;
+  width: 100%;
+  max-width: 800px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 28px 20px;
+  }
+}
+
+.pageHeading {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  font-size: 48px;
+  color: #0a0a0a;
+  margin: 0 0 48px 0;
+}
+
+@media (max-width: 640px) {
+  .pageHeading {
+    font-size: 34px;
+    margin-bottom: 32px;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+}
+
+.titleBlock {
+  text-align: center;
+  width: 100%;
+}
+
+.projectTitle {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 6vw, 56px);
+  line-height: 1.15;
+  color: #18181b;
+  margin: 0 0 12px 0;
+}
+
+.preparedFor {
+  font-family: var(--font-instrument-sans);
+  font-size: 14px;
+  color: #71717a;
+  margin: 0;
+}
+
+.preparedFor span {
+  font-weight: 500;
+  color: #18181b;
+}
+
+.lastUpdated {
+  font-family: var(--font-instrument-sans);
+  font-size: 12px;
+  color: #a1a1aa;
+  margin: 6px 0 0 0;
+}
+
+/* Amount due / pay card */
+.summaryCard {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  padding: 25px 26px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.summaryTop {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.badgeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pillLight {
+  display: inline-flex;
+  align-items: center;
+  background: #f4f4f5;
+  color: #52525b;
+  font-family: var(--font-instrument-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pillDark {
+  display: inline-flex;
+  align-items: center;
+  background: #18181b;
+  color: #ffffff;
+  font-family: var(--font-instrument-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.phaseNote {
+  font-family: var(--font-instrument-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: #71717a;
+}
+
+.amountBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.amountLabel {
+  font-family: var(--font-instrument-sans);
+  font-size: 13px;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: #71717a;
+}
+
+.amountValue {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  font-size: clamp(40px, 9vw, 72px);
+  line-height: 1;
+  color: #18181b;
+}
+
+.dueDate {
+  font-family: var(--font-instrument-sans);
+  font-size: 14px;
+  color: #71717a;
+}
+
+.payWrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.payButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(to bottom, #3b3c40, #1d1e22);
+  border: 1px solid black;
+  border-top: 2px solid #5c5d61;
+  color: #ffffff;
+  font-family: var(--font-instrument-sans);
+  font-size: 16px;
+  font-weight: 500;
+  padding: 14px 28px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.payButton:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.payButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.trustRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #a1a1aa;
+  font-family: var(--font-instrument-sans);
+  font-size: 11px;
+}
+
+/* Timeline / vault card */
+.timelineCard {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timelineHeading {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  font-size: 28px;
+  color: #18181b;
+  margin: 0;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 24px;
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    padding: 16px 8px;
+  }
+}
+
+.timelineLine {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 42px;
+  width: 2px;
+  background: #e5e5e5;
+}
+
+@media (max-width: 640px) {
+  .timelineLine {
+    left: 34px;
+  }
+}
+
+.emptyState {
+  font-family: var(--font-instrument-sans);
+  font-size: 14px;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+.timelineRow {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.timelineRow[data-status='locked'] {
+  opacity: 0.5;
+}
+
+.timelineIcon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.timelineIcon[data-status='unlocked'] {
+  background: #00a63e;
+  box-shadow: 0 4px 6px rgba(22, 163, 74, 0.3);
+}
+
+.timelineIcon[data-status='current'] {
+  background: #18181b;
+}
+
+.timelineIcon[data-status='locked'] {
+  background: #e5e5e5;
+  color: #a1a1aa;
+}
+
+.timelineContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.phaseLabel {
+  font-family: var(--font-instrument-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: #18181b;
+}
+
+.timelineRow[data-status='locked'] .phaseLabel {
+  color: #71717a;
+}
+
+.phaseTitle {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  font-size: 18px;
+  color: #18181b;
+  margin: 0;
+}
+
+.timelineRow[data-status='locked'] .phaseTitle {
+  color: #71717a;
+}
+
+.phaseDescription {
+  font-family: var(--font-instrument-sans);
+  font-size: 13px;
+  color: #71717a;
+  margin: 0;
+}
+
+.phaseAmount {
+  font-family: var(--font-instrument-sans);
+  font-size: 14px;
+  color: #71717a;
+  margin: 0;
+}
+
+.timelineRow[data-status='locked'] .phaseAmount {
+  color: #a1a1aa;
+}
+
+.invoiceLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-instrument-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: #71717a;
+  text-decoration: none;
+}
+
+.invoiceLink:hover {
+  color: #18181b;
+}

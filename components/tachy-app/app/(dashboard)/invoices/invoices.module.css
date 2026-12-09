@@ -1,0 +1,884 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 30px;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 15px;
+    padding-bottom: 100px;
+    gap: 20px;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 50px;
+  font-weight: 400;
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .title {
+    font-size: 32px;
+  }
+}
+
+.createBtn {
+  background: linear-gradient(180deg, #3B3C40 0%, #1D1E22 100%);
+  border: 1px solid #5C5D61;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.createBtn:hover {
+  opacity: 0.9;
+}
+
+/* Stats Section */
+.statsContainer {
+  background: #F7F7F7;
+  border: 1.5px solid rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+@media (max-width: 1024px) {
+  .statsContainer {
+    padding: 20px;
+    gap: 24px;
+  }
+}
+
+.statsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .statsRow {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+.statCard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.statHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.statAmount {
+  font-size: 36px;
+  color: #000;
+}
+
+@media (max-width: 768px) {
+  .statAmount {
+    font-size: 28px;
+  }
+}
+
+.currencySymbol {
+  font-size: 24px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.statLabel {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 4px 0 0 0;
+}
+
+.statDivider {
+  width: 1px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 0 40px;
+}
+
+@media (max-width: 1024px) {
+  .statDivider {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin: 10px 0;
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+
+.progressRow {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .progressItem {
+    min-width: calc(50% - 15px);
+  }
+}
+
+.progressItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progressLabel {
+  font-size: 14px;
+  color: #000;
+}
+
+.progressBar {
+  height: 10px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #333;
+  border-radius: 5px;
+}
+
+.statsFooter {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0;
+}
+
+/* Filters Section */
+.filtersRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+}
+
+@media (max-width: 1024px) {
+  .filtersRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 0;
+  }
+}
+
+.activeFilters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.filterBadge {
+  background: #000;
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.filterControls {
+  display: flex;
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .filterControls {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.filterDropdown, .filterDate {
+  border: 1px solid #F4F4F4;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.filterSearch {
+  border: 1px solid #F4F4F4;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.searchInput {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  color: #000;
+}
+
+/* Main Content Area */
+.mainContent {
+  display: flex;
+  gap: 32px;
+  flex: 1;
+  width: 100%;
+  border: 1px solid rgb(0, 0, 0, 0.1);
+  border-radius: 15px;
+  padding: 24px;
+}
+
+@media (max-width: 1024px) {
+  .mainContent {
+    flex-direction: column;
+    padding: 16px;
+    gap: 24px;
+  }
+}
+
+.listContainer {
+  width: 40%;
+  background: #F7F7F7;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1024px) {
+  .listContainer {
+    width: 100%;
+  }
+}
+
+.listHeader {
+  margin-bottom: 20px;
+  padding-right: 20px;
+}
+
+
+.tabsRow {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+  align-self: end;
+}
+
+.tab {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabActive {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 3px 9px;
+  border-radius: 15px;
+  font-size: 11px;
+  color: #000;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabCount {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 0 5px;
+  margin-left: 2px;
+}
+
+.printBtn {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.printBtn:hover {
+  background-color: #fff;
+}
+
+.rowsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 400px;
+  padding-right: 20px; /* Space for the scrollbar */
+  margin-right: -10px; /* Offset to keep things centered */
+}
+
+/* Custom Pill Scrollbar */
+.rowsContainer::-webkit-scrollbar {
+  width: 5px;
+}
+
+.rowsContainer::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 5px 0;
+}
+
+.rowsContainer::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.08);
+  border-radius: 100px;
+  transition: background-color 0.2s ease;
+}
+
+.rowsContainer:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.rowsContainer::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.invoiceRow {
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 30px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .invoiceRow {
+    padding: 10px 12px;
+    gap: 4px;
+  }
+}
+
+.invoiceRowSelected {
+  border-color: rgb(0, 0, 0, 0.6);
+  background: #fff;
+}
+
+.rowUser {
+  padding: 1px;
+  width: 32px;
+  height: 32px;
+  background: rgb(0, 0, 0, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .rowUser {
+    display: none;
+  }
+}
+
+.rowInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.rowId {
+  font-size: 13px;
+  font-weight: 500;
+  color: #000;
+}
+
+.rowDue {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 640px) {
+  .rowDue {
+    display: none;
+  }
+}
+
+.rowBadge {
+  padding: 4px 8px;
+  border-radius: 50px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 10px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.statusBadgeDesktop {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .statusBadgeDesktop {
+    display: none;
+  }
+}
+
+.dueBadgeMobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .dueBadgeMobile {
+    display: block;
+  }
+}
+
+.rowDots {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: 10px;
+}
+
+.dot {
+  width: 3px;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+}
+
+/* Preview Section */
+.previewContainer {
+  flex: 1;
+  background: #fff;
+  border: 1.5px solid rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: inset 0 2px 0 #F7F7F7;
+}
+
+.previewHeader {
+  margin-bottom: 30px;
+}
+
+.previewTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.previewLabel {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.previewNumRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.previewNum {
+  font-size: 42px;
+  font-weight: 400;
+  margin: 0;
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+.previewBadge {
+  width: fit-content;
+  background: #F9F9F9;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 1024px) {
+  .previewTitleRow {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .previewNum {
+    font-size: 24px;
+  }
+  .previewNumRow {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .previewBadge {
+    font-size: 8px;
+    padding: 2px 8px;
+  }
+}
+
+.customerCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.customerLabel {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 8px;
+}
+
+.customerInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.customerAvatar {
+  width: 40px;
+  height: 40px;
+  background: rgb(0, 0, 0, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.customerName {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.customerLastViewed {
+  display: block;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.milestonesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: auto;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .milestonesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.milestoneCard {
+  background: #F9F9F9;
+  padding: 15px;
+  box-shadow: inset 0 2px 0 #F7F7F7;
+  width: 100%;
+}
+
+.milestoneStatus {
+  background: #F4F4F4;
+  padding: 8px 12px;
+  border-radius: 16px;
+  font-size: 10px;
+  color: rgba(0, 0, 0, 0.6);
+  width: fit-content;
+  margin-bottom: 12px;
+  margin-left: auto;
+}
+
+.statusPaid {
+  background: #E8F5E9 !important;
+  color: #2E7D32 !important;
+  border: 1px solid rgba(46, 125, 50, 0.1);
+}
+
+.milestoneAmountWrapper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.milestoneCurrency {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.milestoneAmount {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.milestoneSub {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 10px;
+}
+
+.milestoneTitle {
+  font-size: 16px;
+  color: #000;
+}
+
+.previewFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px 8px 25px;
+  background-color: #F7F7F7;
+  box-shadow: inset 0 2px 0 #FFFFFF;
+  border-radius: 30px;
+}
+
+@media (max-width: 1024px) {
+  .previewFooter {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 8px 24px 8px 24px;
+  }
+}
+
+.footerStats {
+  display: flex;
+  gap: 40px;
+}
+
+
+.footerStatItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.footerStatLabel {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 2px;
+}
+
+.footerStatAmount {
+  font-size: 24px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+@media (max-width: 1024px) {
+  .footerStats {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .footerStatItem {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+.viewInvoiceBtn {
+  background: #1D1E22;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.viewInvoiceIcon {
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewEmpty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1.5px solid rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  color: rgba(0, 0, 0, 0.4);
+  font-size: 16px;
+}
+
+.moreMenuWrapper {
+  position: relative;
+}
+
+.moreMenu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  z-index: 20000;
+  width: fit-content;
+  overflow: hidden;
+  margin-top: 8px;
+  transform-origin: top right;
+  animation: menuAppear 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes menuAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.menuItem {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+}
+
+.menuItem:hover {
+  background: #F7F7F7;
+}
+
+.menuItemDelete {
+  color: #dc2626;
+}
+
+.menuItemDelete:hover {
+  background: #fef2f2;
+}
+
+/* Mobile Filter Dialog */
+.mobileFilterTrigger {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .mobileFilterTrigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .filterOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .filterDialog {
+    background: white;
+    width: 100%;
+    padding: 24px;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .dialogHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dialogTitle {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .closeBtn {
+    background: #F7F7F7;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+}

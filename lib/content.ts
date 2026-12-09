@@ -28,7 +28,7 @@ export const projects = [
     title: "Tachy",
     screen: "Dashboard",
     meta: "Invoicing for freelancers",
-    href: "https://www.kevinodeyemi.com/projects/tachy",
+    href: "/projects/tachy",
     cta: "See case study",
     image: "", // TODO: e.g. "/tachy.gif" in /public
   },
@@ -49,9 +49,7 @@ export const work = [
   { name: "Madestays", note: "Software engineer" },
 ];
 
-export const writing = [
-  { title: "Why nothing feels fun anymore", date: "Nov 15, 2026", href: "#" },
-];
+// Articles live in data/articles.ts
 
 export const socials = [
   { name: "X", handle: "@odeyemikevin", href: "https://x.com/odeyemikevin", top: true },

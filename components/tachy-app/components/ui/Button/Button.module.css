@@ -1,0 +1,30 @@
+.buttonWrapper {
+  outline: 1.5px solid #000000;
+  outline-offset: -1.5px;
+  border-radius: 25px;
+  display: inline-block;
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+  /* To ensure smooth visual trickery during lift */
+  will-change: transform;
+  overflow: hidden;
+}
+
+.buttonInner {
+  background: linear-gradient(180deg, #3B3C40 0%, #1D1E22 100%);
+  border-top: 2px solid #5C5D61;
+  border-radius: 25px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  padding: 0 16px;
+  height: 38px;
+  color: #FFFFFF;
+  font-family: var(--font-instrument-sans);
+  font-size: 12px;
+  font-weight: 300;
+  /* Adjusting width if needed, but flex takes care of it usually */
+  white-space: nowrap;
+}

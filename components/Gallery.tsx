@@ -41,7 +41,7 @@ function ScreenStandIn({ title }: { title: string }) {
 
 const sets: Record<"projects" | "interactions", Item[]> = {
   projects: projects.map((p) => ({
-    key: p.title, title: p.title, meta: p.meta, href: p.href, cta: p.cta, external: true,
+    key: p.title, title: p.title, meta: p.meta, href: p.href, cta: p.cta, external: p.href.startsWith("http"),
     render: p.image
       ? <img src={p.image} alt={`${p.title} ${p.screen}`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
       : <ScreenStandIn title={p.screen} />,

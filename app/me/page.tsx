@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Avatar from "@/components/Avatar";
+import StoryAvatar from "@/components/StoryAvatar";
+import RightNow from "@/components/RightNow";
 import PodcastCard from "@/components/PodcastCard";
-import { rightNow, site, socials } from "@/lib/content";
+import { site, socials } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Me, Kevin Odeyemi" };
 
@@ -20,7 +21,7 @@ export default function Me() {
 
       <section style={{ paddingTop: 48, animation: "fadein .8s ease both" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <Avatar size={56} />
+          <StoryAvatar size={60} />
           <div>
             <div style={{ fontSize: 15, fontWeight: 500 }}>{site.name}</div>
             <div style={{ marginTop: 1, fontSize: 14, color: "#6e6e73" }}>{site.role}, {site.age}</div>
@@ -54,9 +55,7 @@ export default function Me() {
 
       <section style={{ paddingTop: 48 }}>
         <h2 style={label}>Right now</h2>
-        {rightNow.map((r) => (
-          <div key={r.label} className="row"><span style={{ fontWeight: 500 }}>{r.label}</span><span style={{ color: "#6e6e73" }}>{r.value}</span></div>
-        ))}
+        <RightNow />
       </section>
 
       <footer style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginTop: 80, padding: "24px 0 36px", borderTop: "1px solid #e5e5ea", fontSize: 13, color: "#6e6e73" }}>

@@ -87,6 +87,18 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 }
 
 /* me page */
+.rn { transition: opacity .3s ease; }
+.rn .rl { display: inline-block; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) and (pointer: fine) {
+  .rnlist:hover .rn { opacity: .35; }
+  .rnlist .rn:hover { opacity: 1; }
+  .rnlist .rn:hover .rl { transform: translateX(6px); }
+}
+@media (hover: none), (pointer: coarse) { .rn-card { display: none; } }
+.ring { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.ring:hover { transform: scale(1.05); }
+@keyframes ringpulse { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes storyin { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 .soc .arr { transition: transform .3s ease; }
 .soc:hover .arr { transform: translate(3px, -3px); }
 .soc:hover { background: var(--fill); }

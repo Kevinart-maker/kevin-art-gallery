@@ -82,11 +82,20 @@ export const podcast = {
   href: "#", // TODO: Spotify link
 };
 
+// Hovering a row shows its photo. `wide` keeps landscape photos their shape.
 export const rightNow = [
-  { label: "Building", value: "Tachy" },
-  { label: "Learning", value: "Guitar, aiming for rock" },
+  { label: "Building", value: "Tachy", img: "/me/building.jpg" },
+  { label: "Learning", value: "Guitar, aiming for rock", img: "/me/guitar.jpg" },
+  { label: "Part of", value: "HCI Reading Club", img: "/me/hci.jpg", wide: true },
   { label: "Curious about", value: "CERN, gene editing" },
-  { label: "Proud of", value: "Top 5 at a SpaceX hackathon" },
+  { label: "Proud of", value: "Top 5 at a SpaceX hackathon", img: "/me/spacex.jpg" },
+];
+
+// Stories on the profile photo (Me page)
+export const stories = [
+  { src: "/me/building.jpg", alt: "Kevin presenting Tachy", caption: "Building Tachy" },
+  { src: "/me/hci.jpg", alt: "Kevin with the HCI Reading Club", caption: "HCI Reading Club", wide: true },
+  { src: "/me/spacex.jpg", alt: "Kevin speaking at the SpaceX hackathon", caption: "SpaceX hackathon" },
 ];
 
 export const pad = (n: number) => String(n).padStart(2, "0");

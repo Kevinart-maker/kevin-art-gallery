@@ -23,14 +23,26 @@ export const site = {
   avatar: "/avatar.png", // TODO: drop your photo in /public/avatar.png
 };
 
-export const projects = [
+export type Project = {
+  title: string;
+  screen: string;
+  meta: string;
+  href: string;
+  cta: string;
+  video?: string;
+  poster?: string;
+  image?: string;
+};
+
+export const projects: Project[] = [
   {
     title: "Tachy",
     screen: "Dashboard",
     meta: "Invoicing for freelancers",
     href: "/projects/tachy",
     cta: "See case study",
-    image: "", // TODO: e.g. "/tachy.gif" in /public
+    video: "/tachy-preview.mp4",
+    poster: "/tachy-preview-poster.jpg",
   },
 ];
 

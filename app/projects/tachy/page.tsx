@@ -4,6 +4,7 @@ import NumbersCarousel from "@/components/NumbersCarousel";
 import { projects } from "@/lib/content";
 import { FadeIn } from "@/components/articles/FadeIn";
 import { H2, P, Strong, A } from "@/components/articles/Prose";
+import LoopVideo from "@/components/LoopVideo";
 import { TachyFrame } from "@tachy/embed/TachyFrame";
 
 export const metadata: Metadata = {
@@ -59,21 +60,38 @@ export default function TachyCaseStudy() {
 
       <article className="flex flex-col">
         <div>
-        <header id="overview" data-chapter="Overview" className="flex flex-col gap-[8px] mb-[8px]" style={{ scrollMarginTop: 72 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/Tachy_Favicon.svg" alt="" className="w-[40px] h-[40px] mb-[8px]" />
-          <h1 className="text-[16px] font-medium tracking-[-0.02em] text-[#1d1d1f]">Tachy</h1>
-          <p className="text-[14px] text-foreground opacity-80 font-sans flex gap-4 items-center">
-            <span>Invoicing for freelancers</span> <span>·</span>
+        <header id="overview" data-chapter="Overview" className="flex flex-col gap-[24px] mb-[8px]" style={{ scrollMarginTop: 72 }}>
+          <div className="flex items-center justify-between gap-[16px] flex-wrap">
+            <div className="flex items-center gap-[12px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/Tachy_Favicon.svg" alt="" className="w-[40px] h-[40px] shrink-0" />
+              <div className="flex flex-col gap-[2px]">
+                <h1 className="text-[16px] font-medium tracking-[-0.02em] text-[#1d1d1f] leading-[1.3]">Tachy</h1>
+                <p className="text-[14px] text-[#6e6e73] font-sans leading-[1.4]">Invoicing for freelancers</p>
+              </div>
+            </div>
             <a
               href="https://usetachy.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:underline cursor-pointer decoration-border underline-offset-4"
+              className="inline-flex items-center gap-[8px] min-h-[36px] pl-[14px] pr-[8px] rounded-full bg-[#f5f5f7] hover:bg-[#ececef] transition-colors text-[14px] font-medium text-[#1d1d1f] shrink-0"
             >
               usetachy.com
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" fill="#1d1d1f" />
+                <path d="M9.5 14.5l5-5M10 9.5h4.5V14" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </a>
-          </p>
+          </div>
+
+          <div className="w-full aspect-video overflow-hidden rounded-[12px] border border-border bg-[#0a0a0c] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_rgba(0,0,0,0.06)]">
+            <LoopVideo
+              src="/tachy-preview.mp4"
+              poster="/tachy-preview-poster.jpg"
+              ariaLabel="Tachy product walkthrough"
+              className="block w-full h-full object-cover"
+            />
+          </div>
         </header>
 
         <H2>The problem</H2>

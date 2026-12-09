@@ -52,7 +52,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <article>
           <header id="intro" data-chapter="Intro" className="flex flex-col gap-[8px] mb-[8px]" style={{ scrollMarginTop: 72 }}>
             <h1 className="text-[16px] font-medium tracking-[-0.02em] text-[#1d1d1f]">
-              {article.title} <span className="text-[#86868b] font-normal">({article.dateISO.slice(0, 4)})</span>
+              {article.title}
             </h1>
             <p className="text-[14px] text-[#6e6e73]">
               <time dateTime={article.dateISO}>{article.date}</time>

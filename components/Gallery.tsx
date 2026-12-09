@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Demo from "./Demo";
+import LoopVideo from "./LoopVideo";
 import { pieces, projects, pad } from "@/lib/content";
 
 type Item = {
@@ -42,9 +43,18 @@ function ScreenStandIn({ title }: { title: string }) {
 const sets: Record<"projects" | "interactions", Item[]> = {
   projects: projects.map((p) => ({
     key: p.title, title: p.title, meta: p.meta, href: p.href, cta: p.cta, external: p.href.startsWith("http"),
-    render: p.image
-      ? <img src={p.image} alt={`${p.title} ${p.screen}`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-      : <ScreenStandIn title={p.screen} />,
+    render: p.video
+      ? (
+        <LoopVideo
+          src={p.video}
+          poster={p.poster}
+          ariaLabel={`${p.title} ${p.screen}`}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", background: "#0a0a0c", pointerEvents: "none" }}
+        />
+      )
+      : p.image
+        ? <img src={p.image} alt={`${p.title} ${p.screen}`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" }} />
+        : <ScreenStandIn title={p.screen} />,
   })),
   interactions: pieces.map((p, i) => ({
     key: p.slug, title: p.title,

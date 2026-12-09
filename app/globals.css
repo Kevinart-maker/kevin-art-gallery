@@ -24,6 +24,8 @@
   --track: #d2d2d7;
 }
 
+/* Base element styles live in the base layer so Tailwind utilities (articles, Tachy demo) can override them */
+@layer base {
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -44,6 +46,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 h1, h2, h3 { letter-spacing: -0.02em; }
+}
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .btn-reset { all: unset; cursor: pointer; }

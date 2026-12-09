@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ReadingLayout from "@/components/ReadingLayout";
+import NumbersCarousel from "@/components/NumbersCarousel";
 import { projects } from "@/lib/content";
 import { FadeIn } from "@/components/articles/FadeIn";
 import { H2, P, Strong, A } from "@/components/articles/Prose";
@@ -109,19 +110,10 @@ export default function TachyCaseStudy() {
 
         <div>
         <H2>The numbers</H2>
-        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-[8px] mb-[16px]">
-          {numbers.map((n) => (
-            <div key={n.label} className="border border-border rounded-[10px] p-[16px] flex flex-col gap-[4px]">
-              <dt className="text-[24px] font-semibold font-sans tracking-[-0.02em] text-black dark:text-white">
-                {n.value}
-              </dt>
-              <dd className="text-[14px] font-sans opacity-80">{n.label}</dd>
-            </div>
-          ))}
-        </dl>
+        <NumbersCarousel stats={numbers} />
 
         <P className="mt-[32px]">
-          <A href="https://usetachy.com">Try Tachy</A>
+          <A href="https://usetachy.com" underline>Try Tachy</A>
         </P>
         </div>
       </article>

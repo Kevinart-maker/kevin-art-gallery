@@ -49,13 +49,13 @@ export function LI({ children }: { children: React.ReactNode }) {
   return <li className="pl-[4px]">{children}</li>;
 }
 
-export function A({ href, children }: { href: string; children: React.ReactNode }) {
+export function A({ href, children, underline }: { href: string; children: React.ReactNode; underline?: boolean }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-medium text-black dark:text-white underline decoration-border underline-offset-4 hover:opacity-80 transition-opacity"
+      className={cn("font-medium text-black dark:text-white underline underline-offset-4 hover:opacity-80 transition-opacity", underline ? "decoration-current" : "decoration-border")}
     >
       {children}
     </a>

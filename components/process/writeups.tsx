@@ -1,5 +1,5 @@
 import type { Section } from "./Chapters";
-import { ChapterFigure, CompareFigure } from "./Figures";
+import { BadgeFigure, LimitsFigure } from "../passport/Figures";
 
 const H = ({ id, children }: { id: string; children: React.ReactNode }) => (
   <h2 id={id} style={{ margin: "0 0 10px", fontSize: 15, fontWeight: 400, color: "#6e6e73", scrollMarginTop: 72 }}>{children}</h2>
@@ -18,35 +18,44 @@ const Stat = ({ v, l }: { v: string; l: string }) => (
 
 export type Writeup = { sections: Section[]; body: React.ReactNode };
 
-// Write-ups by slug. Copy the shape of payment-approval for the next one.
+// Write-ups by slug. Copy the shape of agent-passport for the next one.
 export const writeups: Record<string, Writeup> = {
-  "payment-approval": {
+  "agent-passport": {
     sections: [
       { id: "problem", label: "The problem" },
+      { id: "idea", label: "The idea" },
       { id: "who", label: "Who it's for" },
-      { id: "decisions", label: "The decisions" },
-      { id: "switch", label: "A switch, not a button" },
-      { id: "label", label: "The label changes on release" },
-      { id: "overshoot", label: "A little overshoot" },
-      { id: "small", label: "Small screens" },
-      { id: "details", label: "The details" },
+      { id: "limits", label: "What gets limited" },
+      { id: "interaction", label: "The interaction" },
+      { id: "first", label: "Stop at the first problem" },
+      { id: "voice", label: "The agent explains itself" },
+      { id: "motion", label: "Motion matches the mood" },
+      { id: "loader", label: "A loader that breathes" },
+      { id: "status", label: "Status lives in one place" },
+      { id: "person", label: "The person is a step too" },
+      { id: "next", label: "What's next" },
     ],
     body: (
       <>
-        <S><H id="problem">The problem</H><P>Agents can move money now. But nobody wants a payment going out without saying yes first. The ask has to be clear, quick, and impossible to trigger by accident.</P></S>
-        <S><H id="who">Who it&apos;s for</H><P>Freelancers who let an agent handle milestone payments in Tachy. They want control without babysitting every invoice.</P></S>
-        <S><H id="decisions">The decisions</H><P>One flip lasts 1.6 seconds. Play it, scrub it, or flip the switch yourself.</P></S>
-        <ChapterFigure />
-        <S><H id="switch">A switch, not a button</H><P>A button feels like a one-off. A switch shows a state you can see later and flip back.</P></S>
-        <S><H id="label">The label changes on release</H><P>The words only change once the knob rests, so the text confirms what the motion already showed.</P></S>
-        <S><H id="overshoot">A little overshoot</H><P>Same switch, same timing. The only difference is the spring. Slow it down and watch the right one go past the end.</P></S>
-        <CompareFigure />
-        <S><H id="small">Small screens</H><P>At 320px the label shortens and the switch keeps its full 44px touch area.</P></S>
+        <S><H id="problem">The problem</H><P>On your first day at a new job you get a lanyard. It opens the front door and your floor, but not the server room or the finance cupboard. Nobody takes that personally. That&apos;s just how trust works.</P></S>
+        <S><P>Most companies run AI agents the other way round. Every agent shares one key that opens everything, and none of them has a name on it. So when something goes wrong, all you know is that someone with a key did it.</P></S>
+        <S><H id="idea">The idea</H><P>Give every agent what a new hire gets: a badge with its name, someone responsible for it, a short list of what it&apos;s allowed to do, and an end date.</P></S>
+        <BadgeFigure />
+        <S><P>Where the comparison breaks is the interesting part. A person does maybe fifty things a day and can&apos;t be copied. An agent can do thousands a minute, and anything that knows its name can pretend to be it. So agents need more checking than people, not less.</P></S>
+        <S><H id="who">Who it&apos;s for</H><P>Developers with a handful of agents about to go live. They aren&apos;t security experts. They just don&apos;t want to be the person whose agent did something stupid. The moment that hurts most is when an agent gets stopped and nobody can tell why, so that&apos;s the moment this piece designs for.</P></S>
+        <S><H id="limits">What gets limited</H><P>Limits should read like a sentence, not a config file.</P></S>
+        <LimitsFigure />
+        <S><P>You can also limit how often it acts, which hours it works, which tools it can use, where it can send data, and whether it can hand work to another agent. Two rules sit on top: agents start with nothing, and an agent can never do more than the person who owns it.</P></S>
+        <S><H id="interaction">The interaction</H><P>A fictional car rental company has a penalties agent that matches parking fines to bookings and charges the renter. The piece at the top plays three of its days. A £90 fine passes, but today&apos;s limit gets flagged amber because it&apos;s nearly used up. A £1,200 damage claim reaches past the agent&apos;s job, so it stops and waits for a person. And a normal £90 fine gets blocked because it would take the day over £600.</P></S>
+        <S><H id="first">Stop at the first problem</H><P>Everything after the failed check fades to &quot;not reached&quot;, so you can see exactly which rule stopped the agent.</P></S>
+        <S><H id="voice">The agent explains itself</H><P>A block is one plain sentence in the agent&apos;s own voice, like a colleague asking for sign-off. It isn&apos;t an error code.</P></S>
+        <S><H id="motion">Motion matches the mood</H><P>A block shakes the card like a head saying no, with a buzz on phones that can. A clean run settles softly and the line fills in green. Steps grow into place, and each check takes a slightly different amount of time, because a signature check and a budget lookup aren&apos;t the same job.</P></S>
+        <S><H id="loader">A loader that breathes</H><P>Inspired by Siri. Each dot grows and shrinks at its own pace while the ring drifts at an uneven speed, so it never quite repeats.</P></S>
+        <S><H id="status">Status lives in one place</H><P>The pill at the top of the card moves from Checking to All clear, Blocked or Needs you. The words morph letter by letter, and green, red and amber always come with an icon, so colour is never the only signal.</P></S>
+        <S><H id="person">The person is a step too</H><P>&quot;Waiting on you&quot; sits in the timeline like any other step, and your decision stays in the history.</P></S>
         <section style={{ marginTop: 48, paddingBottom: 96 }}>
-          <H id="details">The details</H>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: 1, background: "#e5e5ea", border: "1px solid #e5e5ea", borderRadius: 14, overflow: "hidden" }}>
-            <Stat v="1.6s" l="Full flip" /><Stat v="3px" l="Overshoot" /><Stat v="44px" l="Touch target" /><Stat v="320px" l="Smallest screen" />
-          </div>
+          <H id="next">What&apos;s next</H>
+          <P>I want to show what happens when one agent hands work to another.</P>
         </section>
       </>
     ),

@@ -1,6 +1,6 @@
 // Everything you'll want to edit lives here.
 
-export type DemoKind = "toggle" | "dots" | "bar" | "ring" | "steps" | "feed";
+export type DemoKind = "passport";
 
 export type Piece = {
   slug: string;
@@ -47,12 +47,7 @@ export const projects: Project[] = [
 ];
 
 export const pieces: Piece[] = [
-  { slug: "payment-approval", kind: "toggle", title: "Payment approval", desc: "How an agent asks before it moves money.", year: 2026, builtFor: "Tachy", hasWriteup: true },
-  { slug: "agent-thinking", kind: "dots", title: "Agent thinking", desc: "What waiting on an agent looks like.", year: 2026 },
-  { slug: "spend-limit", kind: "bar", title: "Spend limit", desc: "Setting how much an agent can spend.", year: 2026 },
-  { slug: "undo-window", kind: "ring", title: "Undo window", desc: "Five seconds to take a payment back.", year: 2026, builtFor: "Tachy" },
-  { slug: "milestone-progress", kind: "steps", title: "Milestone progress", desc: "Watching a client pay, step by step.", year: 2026, builtFor: "Tachy" },
-  { slug: "overnight-feed", kind: "feed", title: "Overnight feed", desc: "What your agent did while you slept.", year: 2026 },
+  { slug: "agent-passport", kind: "passport", title: "Agent passport", desc: "An ID badge for AI agents, so each one only does its own job.", year: 2026, hasWriteup: true },
 ];
 
 export type WorkItem = {

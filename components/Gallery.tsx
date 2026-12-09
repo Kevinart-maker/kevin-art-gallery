@@ -58,7 +58,7 @@ const sets: Record<"projects" | "interactions", Item[]> = {
   })),
   interactions: pieces.map((p, i) => ({
     key: p.slug, title: p.title,
-    meta: `No. ${pad(i + 1)} · ${p.year}${p.builtFor ? ` · Built for ${p.builtFor}` : ""}`,
+    meta: `No. ${pad(i + 1)}${p.builtFor ? ` · Built for ${p.builtFor}` : ""}`,
     href: `/interactions/${p.slug}`, cta: "See process",
     render: (
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>

@@ -29,7 +29,7 @@ export default async function ProcessPage({ params }: { params: Promise<{ slug: 
 
       <main style={{ flex: "999 1 480px", minWidth: 0, maxWidth: 560 }}>
         <header>
-          <p style={{ margin: 0, fontSize: 16, fontWeight: 500 }}>{piece.title} <span style={{ color: "#86868b", fontWeight: 400 }}>({piece.year})</span></p>
+          <p style={{ margin: 0, fontSize: 16, fontWeight: 500 }}>{piece.title}</p>
           <p style={{ margin: "6px 0 0", fontSize: 16, lineHeight: 1.5, color: "#6e6e73" }}>{piece.desc}{piece.builtFor ? ` Built for ${piece.builtFor}.` : ""}</p>
           <a href="https://github.com/kevinart-maker" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 18, minHeight: 36, padding: "0 8px 0 14px", borderRadius: 999, background: "#f5f5f7", fontSize: 14, fontWeight: 500 }}>
             View the code
@@ -37,10 +37,8 @@ export default async function ProcessPage({ params }: { params: Promise<{ slug: 
           </a>
         </header>
 
-        {/* Hero: swap for a GIF of the piece when you have it */}
-        <div style={{ marginTop: 40, aspectRatio: "16 / 10", background: "#f5f5f7", border: "1px solid #ececef", borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
-          <div style={{ transform: "scale(1.2)" }}><Demo kind={piece.kind} live /></div>
-        </div>
+        {/* Hero: the live, playable version of the piece */}
+        <div style={{ marginTop: 40 }}><Demo kind={piece.kind} live /></div>
 
         {w ? w.body : (
           <section style={{ marginTop: 48, paddingBottom: 96 }}>

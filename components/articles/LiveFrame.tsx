@@ -74,7 +74,7 @@ export function LiveFrame({ src, title, fullUrl, margin = "400px 0px" }: LiveFra
   url.searchParams.set("sound", "0"); // fixed, so toggling never reloads the frame
 
   return (
-    <div className="sm:rounded-[16px] overflow-hidden sm:border border-border">
+    <div className="rounded-[16px] overflow-hidden border border-border">
       <div
         ref={wrapRef}
         className="relative w-full h-[560px] sm:h-[500px]"
@@ -106,13 +106,13 @@ export function LiveFrame({ src, title, fullUrl, margin = "400px 0px" }: LiveFra
         )}
       </div>
 
-      <div className="flex items-center gap-[4px] px-[8px] h-[44px] bg-black/5 dark:bg-white/5 border-t border-border">
+      <div className="flex items-center gap-[4px] px-[6px] sm:px-[8px] h-[44px] bg-black/5 dark:bg-white/5 border-t border-border">
         <button
           type="button"
           onClick={toggleSound}
           aria-pressed={soundOn}
           aria-label={soundOn ? "Turn sound off" : "Turn sound on"}
-          className="inline-flex items-center gap-[6px] h-[32px] px-[10px] rounded-[16px] font-sans text-[13px] text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-[6px] h-[32px] px-[8px] sm:px-[10px] rounded-[16px] font-sans text-[13px] text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
         >
           {soundOn ? <Volume2 size={16} /> : <VolumeX size={16} />}
           {soundOn ? "Sound on" : "Sound off"}
@@ -121,7 +121,7 @@ export function LiveFrame({ src, title, fullUrl, margin = "400px 0px" }: LiveFra
           type="button"
           onClick={restart}
           aria-label="Restart"
-          className="inline-flex items-center gap-[6px] h-[32px] px-[10px] rounded-[16px] font-sans text-[13px] text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-[6px] h-[32px] px-[8px] sm:px-[10px] rounded-[16px] font-sans text-[13px] text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
         >
           <RotateCcw size={15} />
           Restart
@@ -130,9 +130,11 @@ export function LiveFrame({ src, title, fullUrl, margin = "400px 0px" }: LiveFra
           href={fullUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-auto inline-flex items-center gap-[4px] h-[32px] px-[10px] rounded-[16px] font-sans text-[13px] text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          className="ml-auto inline-flex items-center gap-[4px] h-[32px] px-[8px] sm:px-[10px] rounded-[16px] font-sans text-[13px] text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors whitespace-nowrap"
         >
-          Open full screen <ArrowUpRight size={15} />
+          <span className="sm:hidden">Open</span>
+          <span className="hidden sm:inline">Open full screen</span>
+          <ArrowUpRight size={15} />
         </a>
       </div>
     </div>

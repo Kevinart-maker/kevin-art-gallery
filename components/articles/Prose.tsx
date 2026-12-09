@@ -62,12 +62,12 @@ export function A({ href, children, underline }: { href: string; children: React
   );
 }
 
-/** A snippet with a caption underneath. Wide on desktop, full-bleed on phones. */
+/** A snippet with a caption underneath, aligned with the article column. */
 export function Figure({ children, caption }: { children: React.ReactNode; caption: React.ReactNode }) {
   return (
-    <figure className="my-[32px] -mx-6 sm:mx-0">
+    <figure className="my-[32px]">
       {children}
-      <figcaption className="px-6 sm:px-0 mt-[12px] text-[14px] leading-[1.6] text-foreground opacity-80 font-sans">
+      <figcaption className="mt-[12px] text-[14px] leading-[1.6] text-foreground opacity-80 font-sans">
         {caption}
       </figcaption>
     </figure>

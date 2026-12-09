@@ -31,7 +31,7 @@ export function CostCalculator() {
   const maxCost = MAX * STRANGER_PER_POST;
 
   return (
-    <div className="sm:rounded-[16px] sm:border border-y sm:border-y border-border bg-black/[0.03] dark:bg-white/[0.04] px-6 sm:px-[24px] py-[24px] flex flex-col gap-[24px] font-sans">
+    <div className="rounded-[16px] border border-border bg-black/[0.03] dark:bg-white/[0.04] px-[20px] sm:px-[24px] py-[20px] sm:py-[24px] flex flex-col gap-[24px] font-sans">
       <div className="flex flex-col gap-[12px]">
         <div className="flex items-baseline justify-between gap-[12px]">
           <label htmlFor={id} className="text-[14px] text-foreground">

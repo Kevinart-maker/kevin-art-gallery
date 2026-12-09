@@ -38,7 +38,7 @@ export const projects: Project[] = [
   {
     title: "Tachy",
     screen: "Dashboard",
-    meta: "Invoicing for freelancers",
+    meta: "Invoices replaced with live payment links",
     href: "/projects/tachy",
     cta: "See case study",
     video: "/tachy-preview.mp4",

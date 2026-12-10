@@ -93,6 +93,10 @@ function pose(o: number) {
 const plane = (extra: React.CSSProperties): React.CSSProperties => ({ position: "absolute", ...extra });
 const strip = (left: string): React.CSSProperties => ({ position: "absolute", left, top: "4%", width: 14, height: "92%", background: "#fff", boxShadow: "0 0 24px 6px rgba(255,255,255,.9), 0 0 2px rgba(0,0,0,.08)" });
 
+// One gallery for now: Tachy and the interactions hang in the same room.
+// Flip to true to bring back the Projects | Interactions tabs once there's more to show.
+const SHOW_TABS = false;
+
 export default function Gallery() {
   const [tab, setTab] = useState<"projects" | "interactions">("projects");
   const tabRef = useRef(tab);
@@ -145,7 +149,7 @@ export default function Gallery() {
     };
   }, []);
 
-  const items = sets[tab];
+  const items = SHOW_TABS ? sets[tab] : [...sets.projects, ...sets.interactions];
   const n = items.length;
   const wrap = (x: number) => ((x % n) + n) % n;
   const idx = wrap(Math.round(p));
@@ -192,6 +196,7 @@ export default function Gallery() {
 
   return (
     <section id="gallery" style={{ position: "relative" }}>
+      {SHOW_TABS && (
       <div style={{ display: "flex", justifyContent: "center", position: "relative", zIndex: 3 }}>
         <div role="tablist" aria-label="Show" style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 2, padding: 3, borderRadius: 999, background: "#f5f5f7" }}>
           {pill && (
@@ -215,6 +220,7 @@ export default function Gallery() {
           <button ref={(el) => { tabRefs.current.interactions = el; }} role="tab" aria-selected={tab === "interactions"} onClick={() => switchTab("interactions")} style={tabStyle(tab === "interactions")}>Interactions</button>
         </div>
       </div>
+      )}
 
       <div
         aria-label="Gallery"

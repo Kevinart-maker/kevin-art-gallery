@@ -19,26 +19,41 @@ const PAD = 28; // breathing room before the screen starts, like Linear's featur
  * The screen bleeds off the right and bottom edges and fades out.
  */
 export function TachyCrop({ screen, title, crop, renderHeight = 1100 }: { screen: string; title: string; crop: Crop; renderHeight?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const slot = useRef<HTMLDivElement>(null);
   const [w, setW] = useState<number | null>(null);
+  const [bleed, setBleed] = useState(0);
 
+  // On wide screens the card runs from the reading column out to the right edge of the screen.
   useLayoutEffect(() => {
-    const el = ref.current;
+    const el = slot.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width));
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      const wide = window.innerWidth >= 1080;
+      const extra = wide ? Math.max(0, Math.min(window.innerWidth - 32, r.left + 1600) - r.right) : 0;
+      setBleed(extra);
+      setW(r.width + extra);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
-    return () => ro.disconnect();
+    window.addEventListener("resize", measure);
+    return () => { ro.disconnect(); window.removeEventListener("resize", measure); };
   }, []);
 
-  const scale = w ? (w - PAD) / crop.span : 0;
+  // crop.span is tuned for a ~900px card; a wider card shows more of the screen at the same zoom
+  const base = 900;
+  // ...but never so much that the app's own right edge shows: it should always run off the card
+  const scale = w ? Math.max((Math.min(w, base) - PAD) / crop.span, (w - PAD) / (DESKTOP - crop.x) * 1.02) : 0;
+  const height = w ? Math.round(Math.min(w * 10 / 16, 700)) : undefined;
   const fade = "linear-gradient(to right, #000 72%, transparent 98%), linear-gradient(to bottom, #000 70%, transparent 98%)";
 
   return (
+    <div ref={slot} style={{ width: "100%" }}>
     <div
-      ref={ref}
       role="img"
       aria-label={title}
-      style={{ position: "relative", width: "100%", aspectRatio: "16 / 10", borderRadius: 16, overflow: "hidden", background: "#f5f5f7" }}
+      style={{ position: "relative", width: `calc(100% + ${bleed}px)`, height, aspectRatio: w ? undefined : "16 / 10", borderRadius: 16, overflow: "hidden", background: "#f5f5f7" }}
     >
       {w !== null && (
         <div
@@ -63,6 +78,7 @@ export function TachyCrop({ screen, title, crop, renderHeight = 1100 }: { screen
           />
         </div>
       )}
+    </div>
     </div>
   );
 }

@@ -43,7 +43,7 @@ export default function Me() {
       <section style={{ paddingTop: 48 }}>
         <h2 style={label}>Find me</h2>
         {socials.map((s) => (
-          <a key={s.name} className="soc" href={s.href} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, minHeight: 52, padding: "0 12px", margin: "0 -12px", borderRadius: 12, color: "#1d1d1f", transition: "background .2s ease", borderTop: s.top ? "none" : "1px solid #f0f0f2" }}>
+          <a key={s.name} className="soc" href={s.href} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, minHeight: 52, padding: "0 12px", margin: "0 -12px", borderRadius: 12, color: "#1d1d1f", transition: "background .2s ease" }}>
             <span style={s.top ? { fontSize: 20, fontWeight: 600 } : { fontSize: 15, fontWeight: 500 }}>{s.name}</span>
             <span style={{ display: "flex", alignItems: "center", gap: 10, flex: "none" }}>
               {s.top && <span style={{ fontSize: 12, color: "#6e6e73" }}>Most active</span>}
@@ -58,7 +58,7 @@ export default function Me() {
         <RightNow />
       </section>
 
-      <footer style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginTop: 80, padding: "24px 0 36px", borderTop: "1px solid #e5e5ea", fontSize: 13, color: "#6e6e73" }}>
+      <footer style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginTop: 80, padding: "24px 0 36px", fontSize: 13, color: "#6e6e73" }}>
         <span>© 2026 {site.name}</span>
         <a href={`mailto:${site.email}`} style={{ color: "#6e6e73" }}>{site.email}</a>
       </footer>

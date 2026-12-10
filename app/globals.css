@@ -53,10 +53,10 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* list sections (Work, Writing, Newsletter) */
-.split { display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 32px 0 64px; border-top: 1px solid var(--line); }
+.split { display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 32px 0 64px; }
 .split > h2 { flex: 1 1 200px; margin: 10px 0 0; font-size: 13px; font-weight: 500; color: var(--muted); }
 .split > div { flex: 999 1 560px; min-width: 0; }
-.row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; font-size: 15px; }
 
 .navbtn { transition: transform .3s ease; }
 .navbtn:hover { transform: scale(1.06); }
@@ -83,7 +83,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   .back-m { display: inline-flex; flex: 1 1 100%; margin: 0 0 -24px; }
   .reading { padding-left: 24px !important; padding-right: 44px !important; padding-top: 24px !important; }
   .side-l { display: none; }
-  .side-r { position: static; flex: 1 1 100%; order: 3; border-top: 1px solid var(--line); padding-top: 32px; }
+  .side-r { position: static; flex: 1 1 100%; order: 3; padding-top: 32px; }
 }
 
 /* me page */

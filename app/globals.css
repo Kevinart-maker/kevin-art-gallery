@@ -124,3 +124,10 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .tachy-demo { color-scheme: light; color: #000000; font-family: "Instrument Sans", Arial, Helvetica, sans-serif; letter-spacing: normal; }
 .tachy-demo-page { position: fixed; inset: 0; z-index: 2147483647; background: #E4E4E4; overflow: auto; }
 .tachy-demo :is(h1, h2, h3, h4, h5, h6) { color: inherit; }
+
+/* Homepage gallery: 3D room on big screens, plain stacked cards on small ones */
+.gallery-flat { display: none; }
+@media (max-width: 900px) {
+  .gallery-3d { display: none !important; }
+  .gallery-flat { display: flex; flex-direction: column; gap: 40px; padding: 8px 20px 24px; max-width: 640px; margin: 0 auto; }
+}

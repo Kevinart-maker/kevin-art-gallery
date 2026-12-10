@@ -111,6 +111,14 @@ export default function Gallery() {
   const swiped = useRef(false);
   // shrink the whole room on narrow screens so both walls stay visible
   const [scale, setScale] = useState(1);
+  // Small screens get a plain stacked list instead of the 3D room (CSS hides the other one).
+  const [flat, setFlat] = useState(false);
+  useLayoutEffect(() => {
+    const mq = window.matchMedia("(max-width: 900px)");
+    const on = () => setFlat(mq.matches);
+    on(); mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
   useEffect(() => {
     const fit = () => setScale(Math.min(1, window.innerWidth / 1000));
     fit(); window.addEventListener("resize", fit);
@@ -222,7 +230,27 @@ export default function Gallery() {
       </div>
       )}
 
+      <div className="gallery-flat">
+        {items.map((it) => {
+          const inner = (
+            <>
+              <FlatFrame>{flat ? it.render : null}</FlatFrame>
+              <div style={{ marginTop: 14 }}>
+                <div style={{ fontSize: 15, fontWeight: 500 }}>{it.title}</div>
+                <div style={{ marginTop: 2, fontSize: 13, color: "#6e6e73", fontVariantNumeric: "tabular-nums" }}>{it.meta}</div>
+                <div style={{ marginTop: 6, display: "inline-flex", alignItems: "center", gap: 4, fontSize: 13, fontWeight: 500 }}>{it.cta}<Chevron size={12} /></div>
+              </div>
+            </>
+          );
+          const style: React.CSSProperties = { display: "block", color: "inherit", textDecoration: "none" };
+          return it.external
+            ? <a key={it.key} href={it.href} target="_blank" rel="noreferrer" style={style}>{inner}</a>
+            : <Link key={it.key} href={it.href} style={style}>{inner}</Link>;
+        })}
+      </div>
+
       <div
+        className="gallery-3d"
         aria-label="Gallery"
         onPointerDown={(e) => { if (n < 2) return; cancelAnimationFrame(raf.current); drag.current = { x: e.clientX, p0: pRef.current, moving: false }; swiped.current = false; }}
         onPointerMove={(e) => {
@@ -265,7 +293,7 @@ export default function Gallery() {
                   transform: ps.t, opacity: ps.op, visibility: ps.op === 0 ? "hidden" : "visible", willChange: "transform",
                 }}
               >
-                {it.render}
+                {flat ? null : it.render}
                 {center && Math.abs(o) < 0.05 && <CtaLink ariaLabel={`${it.cta}: ${it.title}`} style={{ position: "absolute", inset: 0, cursor: "pointer" }} />}
               </div>
             );
@@ -293,6 +321,27 @@ export default function Gallery() {
         )}
       </div>
     </section>
+  );
+}
+
+// Mobile card: the 760x530 piece scaled down to fit the card width, no 3D room.
+function FlatFrame({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [k, setK] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current; if (!el) return;
+    const ro = new ResizeObserver(() => setK(el.clientWidth / 760));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={ref} style={{ position: "relative", width: "100%", aspectRatio: "760 / 530", background: "#f5f5f7", borderRadius: 16, overflow: "hidden" }}>
+      {k > 0 && (
+        <div style={{ position: "absolute", left: 0, top: 0, width: 760, height: 530, transform: `scale(${k})`, transformOrigin: "0 0", pointerEvents: "none" }}>
+          {children}
+        </div>
+      )}
+    </div>
   );
 }
 

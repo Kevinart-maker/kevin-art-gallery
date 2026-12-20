@@ -236,10 +236,17 @@ export default function StoryAvatar({
               <span style={{ fontSize: 14, fontWeight: 600 }}>{site.name}</span>
               <span style={{ fontSize: 13, color: "rgba(255,255,255,.7)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{stories[i].caption}</span>
             </div>
+            {/* Close sits in the header row, inside the story, like Instagram. Pointer events stop here so a tap doesn't also skip a story. */}
+            <button
+              onClick={close}
+              onPointerDown={(e) => e.stopPropagation()}
+              onPointerUp={(e) => e.stopPropagation()}
+              aria-label="Close stories"
+              style={{ position: "absolute", right: 6, top: 17, width: 44, height: 44, border: "none", borderRadius: "50%", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", touchAction: "manipulation" }}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,.35))" }}><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
           </div>
-          <button onClick={close} aria-label="Close stories" style={{ position: "absolute", right: 20, top: 20, width: 44, height: 44, border: "none", borderRadius: "50%", background: "rgba(255,255,255,.12)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", opacity: 1 - pulled }}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </button>
         </div>,
         document.body
       )}

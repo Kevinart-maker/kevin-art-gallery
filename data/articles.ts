@@ -14,6 +14,16 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "why-everything-feels-oversaturated",
+    title: "Why everything feels oversaturated",
+    date: "Dec 9, 2026",
+    dateISO: "2026-12-09",
+    author: "Kevin Odeyemi",
+    authorUrl: "https://x.com/odeyemikevin",
+    excerpt:
+      "Your feed makes rare things look common and a loud few look like everyone. Three interactive figures on why, and how I check if a space is really full.",
+  },
+  {
     slug: "why-nothing-feels-fun-anymore",
     title: "Why nothing feels fun anymore",
     date: "Nov 15, 2026",

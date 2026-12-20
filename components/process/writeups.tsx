@@ -53,7 +53,7 @@ export const writeups: Record<string, Writeup> = {
         <S><H id="loader">A loader that breathes</H><P>Inspired by Siri. Each dot grows and shrinks at its own pace while the ring drifts at an uneven speed, so it never quite repeats.</P></S>
         <S><H id="status">Status lives in one place</H><P>The pill at the top of the card moves from Checking to All clear, Blocked or Needs you. The words morph letter by letter, and green, red and amber always come with an icon, so colour is never the only signal.</P></S>
         <S><H id="person">The person is a step too</H><P>&quot;Waiting on you&quot; sits in the timeline like any other step, and your decision stays in the history.</P></S>
-        <section style={{ marginTop: 48, paddingBottom: 96 }}>
+        <section style={{ marginTop: 48 }}>
           <H id="next">What&apos;s next</H>
           <P>I want to show what happens when one agent hands work to another.</P>
         </section>

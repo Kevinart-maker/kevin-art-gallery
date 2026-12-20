@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Gallery from "@/components/Gallery";
-import Avatar from "@/components/Avatar";
+import ProfileHeader from "@/components/ProfileHeader";
 import Footer from "@/components/Footer";
 import SubscribeForm from "@/components/SubscribeForm";
 import { site, work } from "@/lib/content";
@@ -25,22 +25,16 @@ export default function Home() {
     <main style={{ overflowX: "hidden" }}>
       <div className="wrap">
         <header style={{ display: "flex", justifyContent: "flex-end", padding: "24px 0" }}>
-          <nav style={{ display: "flex", gap: 24, fontSize: 14 }}>
+          <nav className="home-nav">
             <a href="#gallery" style={{ color: "#6e6e73" }}>Work</a>
             <Link href="/articles" style={{ color: "#6e6e73" }}>Writing</Link>
             <Link href="/me" style={{ color: "#6e6e73" }}>Me</Link>
-            <a href={site.bookCall} style={{ color: "#6e6e73" }}>Let&apos;s talk</a>
+            <a href={site.bookCall} target="_blank" rel="noopener noreferrer" style={{ color: "#6e6e73" }}>Let&apos;s talk</a>
           </nav>
         </header>
 
         <section style={{ padding: "72px 0 36px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20, animation: "fadein .8s ease both" }}>
-            <Avatar />
-            <div>
-              <div style={{ fontSize: 15, fontWeight: 500 }}>{site.name}</div>
-              <div style={{ marginTop: 1, fontSize: 14, color: "#6e6e73" }}>{site.role}</div>
-            </div>
-          </div>
+          <ProfileHeader variant="home" />
           <h1 style={{ margin: 0, maxWidth: 520, fontSize: 18, lineHeight: 1.45, fontWeight: 500, letterSpacing: "-0.02em" }}>
             <Words />
           </h1>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import ReadingLayout from "@/components/ReadingLayout";
-import { projects } from "@/lib/content";
+import { caseStudies } from "@/lib/content";
 import { FadeIn } from "@/components/articles/FadeIn";
 import { H2, P, Strong, A, UL, LI } from "@/components/articles/Prose";
 import LoopVideo from "@/components/LoopVideo";
-import { TachyCrop } from "@tachy/embed/TachyCrop";
+import { TachyCard, TachyCrop } from "@tachy/embed/TachyCrop";
 
 export const metadata: Metadata = {
   title: "Tachy case study",
@@ -46,8 +46,9 @@ export default function TachyCaseStudy() {
   return (
     <ReadingLayout
       back={{ href: "/", label: "Return" }}
-      othersLabel="Other projects"
-      others={projects.map((p) => ({ href: p.href, title: p.title, desc: p.meta, current: p.href === "/projects/tachy" }))}
+      othersLabel="More work"
+      othersAtEnd
+      others={caseStudies.map((c) => ({ href: c.href, title: c.title, desc: c.desc, current: c.href === "/projects/tachy" }))}
     >
     <FadeIn className="flex flex-col gap-[32px]">
 
@@ -77,14 +78,14 @@ export default function TachyCaseStudy() {
             </a>
           </div>
 
-          <div className="w-full aspect-video overflow-hidden rounded-[12px] border border-border bg-[#0a0a0c] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_rgba(0,0,0,0.06)]">
+          <TachyCard>
             <LoopVideo
               src="/tachy-preview.mp4"
               poster="/tachy-preview-poster.jpg"
               ariaLabel="Tachy product walkthrough"
               className="block w-full h-full object-cover"
             />
-          </div>
+          </TachyCard>
         </header>
 
         <div className="flex flex-col gap-[16px] mt-[24px]">

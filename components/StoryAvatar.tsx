@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { motion, type Transition } from "motion/react";
 import { site, stories } from "@/lib/content";
 
 const DURATION = 4500;
@@ -68,7 +69,15 @@ function StoryRing({ size, play, seen, onDone }: { size: number; play: number; s
  * Viewer: tap right/left, swipe left/right, swipe down to close, hold to pause,
  * arrow keys and Escape on a keyboard.
  */
-export default function StoryAvatar({ size = 60 }: { size?: number }) {
+export default function StoryAvatar({
+  size = 60,
+  layoutId,
+  transition,
+}: {
+  size?: number;
+  layoutId?: string;
+  transition?: Transition;
+}) {
   const [ringPlay, setRingPlay] = useState(0);
   const opening = useRef(false);
   const [seen, setSeen] = useState(false);
@@ -172,9 +181,22 @@ export default function StoryAvatar({ size = 60 }: { size?: number }) {
         aria-label={`View ${site.name}'s stories`}
         style={{ position: "relative", width: size, height: size, flex: "none", padding: 4, border: "none", borderRadius: "50%", background: "transparent", cursor: "pointer" }}
       >
-        <StoryRing size={size} play={ringPlay} seen={seen} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={site.avatar} alt={site.name} style={{ position: "relative", display: "block", width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover", border: "2px solid #fff" }} />
+        <motion.span
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.35, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+        >
+          <StoryRing size={size} play={ringPlay} seen={seen} />
+        </motion.span>
+        <motion.div
+          layoutId={layoutId}
+          transition={transition}
+          style={{ position: "relative", width: "100%", height: "100%", borderRadius: 9999, overflow: "hidden", border: "2px solid #fff" }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={site.avatar} alt={site.name} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
+        </motion.div>
       </button>
 
       {open && createPortal(

@@ -131,3 +131,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   .gallery-3d { display: none !important; }
   .gallery-flat { display: flex; flex-direction: column; gap: 40px; padding: 8px 20px 24px; max-width: 640px; margin: 0 auto; }
 }
+
+/* homepage header: name on the left, links on the right */
+.home-nav { display: flex; gap: 24px; font-size: 14px; }
+@media (max-width: 420px) { .home-nav { gap: 16px; } }

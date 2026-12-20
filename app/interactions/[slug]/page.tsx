@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Demo from "@/components/Demo";
 import Chapters from "@/components/process/Chapters";
 import { writeups } from "@/components/process/writeups";
-import { pieces } from "@/lib/content";
+import { caseStudies, pieces } from "@/lib/content";
 
 export function generateStaticParams() {
   return pieces.map((p) => ({ slug: p.slug }));
@@ -27,7 +27,7 @@ export default async function ProcessPage({ params }: { params: Promise<{ slug: 
     <div className="reading" style={{ maxWidth: 1240, margin: "0 auto", padding: "72px 32px 0", display: "flex", flexWrap: "wrap", gap: "48px 64px", alignItems: "flex-start" }}>
       <Chapters sections={sections} />
 
-      <main style={{ flex: "999 1 480px", minWidth: 0, maxWidth: 560 }}>
+      <main style={{ flex: "999 1 480px", minWidth: 0, maxWidth: 560, paddingBottom: 96 }}>
         <header>
           <p style={{ margin: 0, fontSize: 16, fontWeight: 500 }}>{piece.title}</p>
           <p style={{ margin: "6px 0 0", fontSize: 16, lineHeight: 1.5, color: "#6e6e73" }}>{piece.desc}{piece.builtFor ? ` Built for ${piece.builtFor}.` : ""}</p>
@@ -41,22 +41,23 @@ export default async function ProcessPage({ params }: { params: Promise<{ slug: 
         <div style={{ marginTop: 40 }}><Demo kind={piece.kind} live /></div>
 
         {w ? w.body : (
-          <section style={{ marginTop: 48, paddingBottom: 96 }}>
+          <section style={{ marginTop: 48 }}>
             <h2 id="soon" style={{ margin: "0 0 10px", fontSize: 15, fontWeight: 400, color: "#6e6e73" }}>Write-up coming soon</h2>
             <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65 }}>The piece above is live, so have a play. The full breakdown is on its way.</p>
           </section>
         )}
+
       </main>
 
       <aside className="side-r">
-        <nav aria-label="Other interactions" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          {pieces.map((p) => {
-            const cur = p.slug === slug;
+        <nav aria-label="More work" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          {caseStudies.map((c) => {
+            const cur = c.href === `/interactions/${slug}`;
             return (
-              <Link key={p.slug} className="piece" href={`/interactions/${p.slug}`} aria-current={cur ? "page" : undefined} style={{ position: "relative", display: "block", paddingLeft: 22 }}>
+              <Link key={c.href} className="piece" href={c.href} aria-current={cur ? "page" : undefined} style={{ position: "relative", display: "block", paddingLeft: 22 }}>
                 {cur && <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style={{ position: "absolute", left: 0, top: 2 }}><circle cx="12" cy="12" r="11" fill="#1d1d1f" /><path d="M10.5 8l4 4-4 4" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
-                <span className="pt" style={{ display: "block", fontSize: 14, fontWeight: 500, color: cur ? "#1d1d1f" : "#424245" }}>{p.title}</span>
-                <span className="pd" style={{ display: "block", marginTop: 2, fontSize: 14, lineHeight: 1.35, color: "#6e6e73" }}>{p.desc}</span>
+                <span className="pt" style={{ display: "block", fontSize: 14, fontWeight: 500, color: cur ? "#1d1d1f" : "#424245" }}>{c.title}</span>
+                <span className="pd" style={{ display: "block", marginTop: 2, fontSize: 14, lineHeight: 1.35, color: "#6e6e73" }}>{c.desc}</span>
               </Link>
             );
           })}

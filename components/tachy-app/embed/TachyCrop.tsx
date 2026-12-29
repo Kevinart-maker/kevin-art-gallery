@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
 export type Crop = {
-  /** Top-left of the part worth showing, in desktop pixels (the app renders 1280 wide). */
+  /** Top-left of the part worth showing, in desktop pixels (the screenshots are 1280 wide). */
   x: number;
   y: number;
   /** How many desktop pixels across the box should show. Smaller = closer in. */
@@ -58,10 +58,10 @@ export function TachyCard({ children, label }: { children: React.ReactNode; labe
 
 /**
  * A fixed-size window onto one Tachy screen, zoomed in on the part that matters.
- * The real UI runs in an iframe, but it's static here: no clicks, no focus.
+ * Screenshots of the real app live in /public/tachy (1280 wide, saved at 2x).
  * The screen bleeds off the right and bottom edges and fades out.
  */
-export function TachyCrop({ screen, title, crop, renderHeight = 1100 }: { screen: string; title: string; crop: Crop; renderHeight?: number }) {
+export function TachyCrop({ screen, title, crop }: { screen: string; title: string; crop: Crop }) {
   const { slot, w, bleed, height } = useCardSize();
 
   // crop.span is tuned for a ~900px card; a wider card shows more of the screen at the same zoom
@@ -85,13 +85,14 @@ export function TachyCrop({ screen, title, crop, renderHeight = 1100 }: { screen
             WebkitMaskImage: fade, maskImage: fade, WebkitMaskComposite: "source-in", maskComposite: "intersect",
           }}
         >
-          <iframe
-            src={`/projects/tachy/demo/${screen}`}
-            title={title}
-            loading="lazy"
-            tabIndex={-1}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/tachy/${screen}.webp`}
+            alt=""
+            decoding="async"
+            draggable={false}
             style={{
-              width: DESKTOP, height: renderHeight, border: 0, display: "block", pointerEvents: "none",
+              width: DESKTOP, maxWidth: "none", height: "auto", display: "block", pointerEvents: "none",
               borderTopLeftRadius: 12 / scale,
               transform: `scale(${scale}) translate(${-crop.x}px, ${-crop.y}px)`,
               transformOrigin: "top left",

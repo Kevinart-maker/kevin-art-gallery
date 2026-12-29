@@ -75,7 +75,7 @@ export default function Home() {
 
         <SelectedWork after={<Rest />}>
           <ProfileHeader variant="home" />
-          <h1 style={{ margin: 0, fontSize: 20, lineHeight: 1.42, fontWeight: 500, letterSpacing: "-0.024em" }}>
+          <h1 style={{ margin: 0, fontSize: 18, lineHeight: 1.45, fontWeight: 500, letterSpacing: "-0.024em" }}>
             <Words />
           </h1>
         </SelectedWork>

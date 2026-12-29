@@ -38,7 +38,7 @@ export default function Stickman() {
     const root = wrap.current!.closest("main")!, btn = me.current!, bubble = tip.current!, still = stillPlease();
     const nav = root.querySelector<HTMLElement>(".home-nav");
     const stop = new AbortController(), { signal } = stop;
-    let at = "nav", lastTop = 0, stillFor = 0, dirty = false, moved = false, told = false;
+    let at = "nav", lastTop = 0, stillFor = 0, dirty = false, told = false;
     let roam = recall() !== "stay", tipT = 0, hintT = 0;
     mounts++; // coming back quickly shouldn't get cut off by the last page's clean up
     if (sound.wanted) sound.set(true); // back from another page with sound left on: the clicks return, the song waits to be asked
@@ -77,7 +77,7 @@ export default function Stickman() {
     };
     const goHome = () => { const q = home(); leapTo("nav", q.x, q.y, nav); };
     const goTo = (q: Spot) => leapTo(q.key, q.x, q.y, q.el.tagName === "H1" ? null : q.el);
-    const look = () => { dirty = true; moved = true; stillFor = 0; };
+    const look = () => { dirty = true; stillFor = 0; };
 
     const start = home();
     man.place(start.x, start.y);
@@ -97,8 +97,7 @@ export default function Stickman() {
       dirty = false;
       if (t < 24) { if (at !== "nav") goHome(); return; }
       const y = man.y - t, inView = y > 64 && y < window.innerHeight - 8;
-      if (inView && at && !(moved && at.startsWith("caption"))) return; // still in view, so leave him be
-      moved = false;
+      if (inView && at) return; // still in view, so leave him be
       const q = findSpot(root);
       if (q) goTo(q);
     }, 50);
@@ -106,9 +105,6 @@ export default function Stickman() {
     /* the page changing under him */
     let width = root.clientWidth;
     window.addEventListener("resize", () => { if (root.clientWidth === width) return; width = root.clientWidth; if (at !== "nav") { at = ""; look(); } }, { signal });
-    const caption = root.querySelector("[data-caption]");
-    const swaps = new MutationObserver(look);
-    if (caption) swaps.observe(caption, { childList: true, characterData: true, subtree: true });
 
     /* tapping him */
     btn.addEventListener("click", () => {
@@ -134,7 +130,7 @@ export default function Stickman() {
     const warm = window.setTimeout(() => sound.warm(), 2000);
 
     return () => {
-      stop.abort(); swaps.disconnect(); man.stop(); figure.current = null;
+      stop.abort(); man.stop(); figure.current = null;
       clearInterval(watch); clearTimeout(warm); clearTimeout(tipT); clearTimeout(hintT);
       // only the homepage makes sound, so leaving pauses it. The short wait lets the "open" sound finish.
       const m = mounts;
@@ -144,7 +140,7 @@ export default function Stickman() {
 
   return (
     <>
-      <div className={`wrap ${s.bar}`}>
+      <div className={`home-wrap ${s.bar}`}>
         <span ref={perch} className={s.perch} />
         <button className={s.mute} aria-pressed={on} aria-label={on ? "Turn sound off" : "Turn sound on"} onPointerEnter={() => sound.warm()} onClick={toggleSound}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ overflow: "visible" }}>

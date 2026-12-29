@@ -1,7 +1,8 @@
 /* sits over the header row, so the nav links underneath still work */
-.bar { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 3; }
-.perch { position: absolute; left: 38px; top: 55px; width: 0; height: 0; }
-.mute { position: absolute; left: 60px; top: 13px; width: 44px; height: 44px; padding: 0; border: none; background: transparent; display: flex; align-items: center; justify-content: center; color: #6e6e73; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bar { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 3; --pad: 40px; }
+@media (max-width: 860px) { .bar { --pad: 24px; } }
+.perch { position: absolute; left: calc(var(--pad) + 14px); top: 64px; width: 0; height: 0; }
+.mute { position: absolute; left: calc(var(--pad) + 36px); top: 22px; width: 44px; height: 44px; padding: 0; border: none; background: transparent; display: flex; align-items: center; justify-content: center; color: #6e6e73; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mute:hover { color: #1d1d1f; }
 .wave { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .3s ease, opacity .15s ease; }
 .cross { transform-origin: 18.5px 12px; transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .15s ease; }

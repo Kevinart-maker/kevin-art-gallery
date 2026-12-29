@@ -89,6 +89,7 @@ export class Stickman {
   private rig: Rig;
   private mode: "idle" | "crouch" | "air" | "land" = "idle";
   private t = 0;
+  private stood = 0;
   private clock = Math.random() * 4;
   private raf = 0;
   private dust = 9;
@@ -173,7 +174,8 @@ export class Stickman {
   private frame(dt: number) {
     const r = this.rig;
     this.t += dt; this.clock += dt; this.dust += dt;
-    const turnTo = this.mode !== "idle" ? this.dir : this.t > 0.12 ? 1 : r.face; // turns round once he has landed and stood up
+    this.stood = this.mode === "idle" ? this.stood + dt : 0;
+    const turnTo = this.mode !== "idle" ? this.dir : this.stood > 0.12 ? 1 : r.face; // turns round once he has landed and stood up
     r.face = clamp(r.face + clamp(turnTo - r.face, -dt * 15, dt * 15), -1, 1);
     if (this.mode === "crouch") {
       if (this.up) r.v.hx = -2 + 0.5 * sin(this.t * 95) * (this.t / this.load); // shaking with effort

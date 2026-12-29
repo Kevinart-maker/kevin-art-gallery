@@ -5,7 +5,7 @@ import type { DemoKind } from "@/lib/content";
 import Passport from "./passport/Passport";
 
 /**
- * A 400x280 interaction for the gallery wall, where it loops forever on its own.
+ * A 400x280 interaction for the homepage, where it loops forever on its own.
  * `live` gives the full playable version for the top of its process page.
  * Add a branch here for each new `kind`.
  */

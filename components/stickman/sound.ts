@@ -4,7 +4,7 @@ import { TAPS, drawTap, type TapName } from "./taps";
 
 /**
  * Every sound on the site goes through here, played with ruido.
- * It always starts off. Until someone taps the speaker, play() does nothing.
+ * It starts off on every page load. Until someone taps the speaker, play() does nothing.
  */
 type Chans = Float32Array<ArrayBuffer>[];
 const toBuffer = (sr: number, chans: Chans) => {
@@ -77,6 +77,8 @@ export type Jam = Pick<Mixed, "len" | "beat" | "strums"> & {
 
 let on = false, wokeAt = 0;
 export const sound = {
+  /** What the visitor last chose with the speaker. Kept while they move around the site, gone on a refresh. */
+  wanted: false,
   get on() { return on; },
   set(v: boolean) {
     on = v;

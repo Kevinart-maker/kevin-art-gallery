@@ -24,11 +24,12 @@ export default function Stickman() {
   const perch = useRef<HTMLSpanElement>(null), wrap = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);
   const trail = useRef<SVGPathElement>(null), tip = useRef<HTMLSpanElement>(null), words = useRef<HTMLSpanElement>(null), me = useRef<HTMLButtonElement>(null);
   const figure = useRef<Figure | null>(null);
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState(() => sound.wanted);
 
   const toggleSound = () => {
     const v = !on;
     setOn(v);
+    sound.wanted = v;
     if (v) { sound.set(true); void figure.current?.play(); }
     else { figure.current?.hush(); sound.set(false); }
   };
@@ -40,6 +41,7 @@ export default function Stickman() {
     let at = "nav", lastTop = 0, stillFor = 0, dirty = false, moved = false, told = false;
     let roam = recall() !== "stay", tipT = 0, hintT = 0;
     mounts++; // coming back quickly shouldn't get cut off by the last page's clean up
+    if (sound.wanted) sound.set(true); // back from another page with sound left on: the clicks return, the song waits to be asked
 
     /* what he says */
     const offer = () => {
@@ -134,9 +136,8 @@ export default function Stickman() {
     return () => {
       stop.abort(); swaps.disconnect(); man.stop(); figure.current = null;
       clearInterval(watch); clearTimeout(warm); clearTimeout(tipT); clearTimeout(hintT);
-      // other pages have no speaker to turn it off, so leaving home mutes. The short wait lets the "open" sound finish.
+      // only the homepage makes sound, so leaving pauses it. The short wait lets the "open" sound finish.
       const m = mounts;
-      setOn(false);
       setTimeout(() => { if (m === mounts) sound.set(false); }, 400);
     };
   }, []);

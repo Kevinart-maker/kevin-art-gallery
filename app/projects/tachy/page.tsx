@@ -22,21 +22,21 @@ const screens = [
   {
     screen: "invoices",
     title: "Invoices",
-    crop: { x: 130, y: 460, span: 1080 },
+    crop: { x: 130, y: 330, span: 1080 },
     decision:
       "Overdue invoices are kept apart from pending ones, so there's never any digging to find what needs chasing. Opening an invoice shows its milestones and every time the client has viewed it, so the freelancer always knows where things stand.",
   },
   {
     screen: "clients",
     title: "Clients",
-    crop: { x: 130, y: 520, span: 1000 },
+    crop: { x: 130, y: 330, span: 1080 },
     decision:
       "Each client has a single, plain rating instead of charts or scores to work out. At a glance, a freelancer can tell who reliably pays on time and who usually needs a reminder.",
   },
   {
     screen: "portal",
     title: "Client portal",
-    crop: { x: 280, y: 300, span: 720 },
+    crop: { x: 260, y: 320, span: 760 },
     decision:
       "This is what the client sees when they open their link. It clearly shows what's been paid, what's due now and what's still locked, with a way to pay right on the page. The aim was to make paying feel as easy as possible, because the easier it is for the client, the sooner the freelancer gets paid.",
   },
@@ -166,7 +166,7 @@ export default function TachyCaseStudy() {
 
         {screens.map((s) => (
           <figure key={s.screen} className="flex flex-col gap-[16px] mt-[24px] mb-[32px]">
-            <TachyCrop screen={s.screen} title={`Tachy ${s.title}`} crop={s.crop} renderHeight={1500} />
+            <TachyCrop screen={s.screen} title={`Tachy ${s.title}`} crop={s.crop} />
             <figcaption className="text-[16px] leading-[1.7] font-sans">
               <Strong>{s.title}.</Strong> {s.decision}
              </figcaption>

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /*
- * Article typography. Same type as the rest of the site (Instrument Sans,
+ * Article typography. Same type as the rest of the site (Odey Sans,
  * 16px body, black/white headings), with a longer line-height for reading.
  */
 

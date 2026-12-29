@@ -5,7 +5,7 @@
   --warn: #b25000; --warn-dot: #ff9f0a;
   --line: #e5e5ea; --fill: #f5f5f7; --muted: #6e6e73; --faint: #aeaeb2;
   color: #1d1d1f;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "Odey Sans", system-ui, -apple-system, sans-serif;
   letter-spacing: -0.02em;
 }
 .frame { background: var(--fill); border: 1px solid #ececef; border-radius: 16px; padding: 18px 18px 22px; }

@@ -1,0 +1,29 @@
+/* sits over the header row, so the nav links underneath still work */
+.bar { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 3; }
+.perch { position: absolute; left: 38px; top: 55px; width: 0; height: 0; }
+.mute { position: absolute; left: 60px; top: 13px; width: 44px; height: 44px; padding: 0; border: none; background: transparent; display: flex; align-items: center; justify-content: center; color: #6e6e73; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mute:hover { color: #1d1d1f; }
+.wave { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .3s ease, opacity .15s ease; }
+.cross { transform-origin: 18.5px 12px; transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .15s ease; }
+.mute[aria-pressed="true"] .wave { stroke-dashoffset: 0; opacity: 1; }
+.mute[aria-pressed="true"] .wave2 { transition-delay: .08s; }
+.mute[aria-pressed="true"] .cross { opacity: 0; transform: scale(.4); }
+
+.trail { position: absolute; inset: 0; overflow: visible; pointer-events: none; z-index: 19; }
+.man { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 20; }
+.body { position: absolute; left: -32px; top: -58px; max-width: none; overflow: visible; pointer-events: none; }
+.tap { position: absolute; left: -22px; top: -46px; width: 46px; height: 48px; padding: 0; border: none; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+.tip { position: absolute; width: max-content; padding: 6px 10px; border-radius: 10px; background: #fff; color: #1d1d1f; font-size: 13px; line-height: 1.4; box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05), 0 6px 20px rgba(0,0,0,.09); opacity: 0; visibility: hidden; cursor: pointer; transform: translateY(4px) scale(.97); transition: opacity .14s ease, transform .14s ease, visibility 0s .14s; }
+.tip[data-show] { opacity: 1; visibility: visible; transform: none; transition: opacity .18s ease, transform .26s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+.arrow { position: absolute; bottom: -4px; left: 12px; width: 9px; height: 9px; border-radius: 0 0 2.5px 0; background: #fff; transform: rotate(45deg); box-shadow: 1px 1px 0 rgba(0,0,0,.07); }
+.tip[data-at="right"] { left: -14px; bottom: 56px; transform-origin: 16px 100%; }
+.tip[data-at="left"] { right: -18px; bottom: 56px; transform-origin: calc(100% - 16px) 100%; }
+.tip[data-at="left"] .arrow { left: auto; right: 12px; }
+.tip[data-low] { bottom: 40px; }
+.tip[data-at="nav"] { left: -14px; bottom: auto; top: 12px; transform-origin: 16px 0; }
+.tip[data-at="nav"]:not([data-show]) { transform: translateY(-4px) scale(.97); }
+.tip[data-at="nav"] .arrow { bottom: auto; top: -4px; border-radius: 2.5px 0 0 0; box-shadow: -1px -1px 0 rgba(0,0,0,.07); }
+
+/* no jumping for people who turn animations off, so there's nothing to tap */
+@media (prefers-reduced-motion: reduce) { .tap, .tip { display: none; } }

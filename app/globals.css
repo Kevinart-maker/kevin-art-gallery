@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@font-face { font-family: "Odey Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/OdeySans-400.woff2") format("woff2"); }
+@font-face { font-family: "Odey Sans"; font-weight: 400; font-style: italic; font-display: swap; src: url("/fonts/OdeySans-400i.woff2") format("woff2"); }
+@font-face { font-family: "Odey Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url("/fonts/OdeySans-500.woff2") format("woff2"); }
+@font-face { font-family: "Odey Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/OdeySans-700.woff2") format("woff2"); }
+
 /* dark: utilities only apply with a .dark class (the site is light-only), never from the OS setting */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -7,7 +12,7 @@
   --color-background: #ffffff;
   --color-foreground: #1d1d1f;
   --color-border: #e5e5ea;
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Odey Sans", ui-sans-serif, system-ui, sans-serif;
   --font-geist: var(--font-geist);
 }
 
@@ -32,8 +37,8 @@ body {
   margin: 0;
   background: #fff;
   color: var(--ink);
-  font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
-  letter-spacing: normal; /* same as the old portfolio: body text untouched, headings at -0.02em */
+  font-family: "Odey Sans", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--ink); text-decoration: none; }

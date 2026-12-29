@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@anaarsonist/ruido": "0.2.4",
     "@chenglou/pretext": "^1.0.0",
     "@react-email/components": "^1.0.12",
     "clsx": "^2.1.1",

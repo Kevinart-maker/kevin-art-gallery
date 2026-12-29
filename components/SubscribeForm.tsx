@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { subscribeAction } from "@/app/actions/subscribe";
+import { sound } from "./stickman/sound";
 
 /** Newsletter signup: adds you to Loops and sends the welcome email through Resend (see app/actions/subscribe.ts). */
 export default function SubscribeForm() {
@@ -19,6 +20,7 @@ export default function SubscribeForm() {
     fd.append("email", email);
     start(async () => {
       const res = await subscribeAction(fd);
+      sound.play(res.error ? "error" : "success");
       if (res.error) { setStatus("error"); setError(res.error); }
       else { setStatus("success"); setEmail(""); setTimeout(() => setStatus("idle"), 5000); }
     });

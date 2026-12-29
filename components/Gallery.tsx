@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Demo from "./Demo";
 import LoopVideo from "./LoopVideo";
 import { pieces, projects, pad } from "@/lib/content";
+import { sound } from "./stickman/sound";
 
 type Item = {
   key: string;
@@ -174,9 +175,10 @@ export default function Gallery() {
     };
     raf.current = requestAnimationFrame(step);
   };
-  const go = (d: number) => { if (n > 1) animateTo(Math.round(pRef.current) + d); };
+  const turned = (d: number) => sound.play("select", { pitch: 3 * Math.sign(d) });
+  const go = (d: number) => { if (n > 1) { turned(d); animateTo(Math.round(pRef.current) + d); } };
   const off = (i: number) => { let o = wrap(i - p); if (o > n / 2) o -= n; return o; };
-  const guard = (e: React.MouseEvent) => { if (swiped.current) { e.preventDefault(); swiped.current = false; } };
+  const guard = (e: React.MouseEvent) => { if (swiped.current) { e.preventDefault(); swiped.current = false; } else sound.play("open"); };
   const switchTab = (t: "projects" | "interactions") => {
     cancelAnimationFrame(raf.current);
     setTab(t);
@@ -236,16 +238,16 @@ export default function Gallery() {
             <>
               <FlatFrame>{flat ? it.render : null}</FlatFrame>
               <div style={{ marginTop: 14 }}>
-                <div style={{ fontSize: 15, fontWeight: 500 }}>{it.title}</div>
-                <div style={{ marginTop: 2, fontSize: 13, color: "#6e6e73", fontVariantNumeric: "tabular-nums" }}>{it.meta}</div>
-                <div style={{ marginTop: 6, display: "inline-flex", alignItems: "center", gap: 4, fontSize: 13, fontWeight: 500 }}>{it.cta}<Chevron size={12} /></div>
+                <div style={{ fontSize: 15, fontWeight: 500 }}><span data-line="" style={{ display: "inline-block" }}>{it.title}</span></div>
+                <div style={{ marginTop: 2, fontSize: 13, color: "#6e6e73", fontVariantNumeric: "tabular-nums" }}><span data-line="" style={{ display: "inline-block" }}>{it.meta}</span></div>
+                <div style={{ marginTop: 6, display: "inline-flex", alignItems: "center", gap: 4, fontSize: 13, fontWeight: 500 }}><span data-line={`cta-${it.key}`}>{it.cta}</span><Chevron size={12} /></div>
               </div>
             </>
           );
           const style: React.CSSProperties = { display: "block", color: "inherit", textDecoration: "none" };
           return it.external
             ? <a key={it.key} href={it.href} target="_blank" rel="noreferrer" style={style}>{inner}</a>
-            : <Link key={it.key} href={it.href} style={style}>{inner}</Link>;
+            : <Link key={it.key} href={it.href} onClick={() => sound.play("open")} style={style}>{inner}</Link>;
         })}
       </div>
 
@@ -266,6 +268,7 @@ export default function Gallery() {
           const dx = e.clientX - d.x;
           let target = Math.round(pRef.current);
           if (target === Math.round(d.p0) && Math.abs(dx) > 40) target += dx < 0 ? 1 : -1;
+          if (target !== Math.round(d.p0)) turned(target - d.p0);
           animateTo(target, 700);
         }}
         onPointerCancel={() => { drag.current = null; animateTo(Math.round(pRef.current), 500); }}
@@ -286,7 +289,7 @@ export default function Gallery() {
             return (
               <div
                 key={tab + it.key}
-                onClick={() => { if (!center && !swiped.current) animateTo(Math.round(pRef.current) + Math.round(o)); }}
+                onClick={() => { if (!center && !swiped.current) go(Math.round(o)); }}
                 style={{
                   position: "absolute", left: -380, top: -265, width: 760, height: 530, background: "#f5f5f7",
                   boxShadow: "0 2px 4px rgba(0,0,0,.06), 0 40px 80px rgba(0,0,0,.14)", overflow: "hidden", cursor: "pointer",
@@ -304,18 +307,18 @@ export default function Gallery() {
         <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 110, background: "linear-gradient(#fff,rgba(255,255,255,0))", pointerEvents: "none" }} />
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 180, background: "linear-gradient(rgba(255,255,255,0),#fff)", pointerEvents: "none" }} />
 
-        <div style={{ position: "absolute", left: "50%", top: `calc(50% + ${Math.round(158 * scale)}px)`, transform: "translateX(-50%)", textAlign: "center", pointerEvents: "none", whiteSpace: "nowrap" }}>
-          <div style={{ fontSize: 14, fontWeight: 500 }}>{cur.title}</div>
-          <div style={{ marginTop: 2, fontSize: 13, color: "#6e6e73", fontVariantNumeric: "tabular-nums" }}>{cur.meta}</div>
+        <div data-caption="" style={{ position: "absolute", left: "50%", top: `calc(50% + ${Math.round(158 * scale)}px)`, transform: "translateX(-50%)", textAlign: "center", pointerEvents: "none", whiteSpace: "nowrap" }}>
+          <div style={{ fontSize: 14, fontWeight: 500 }}><span data-line="caption-title" style={{ display: "inline-block" }}>{cur.title}</span></div>
+          <div style={{ marginTop: 2, fontSize: 13, color: "#6e6e73", fontVariantNumeric: "tabular-nums" }}><span data-line="caption-meta" style={{ display: "inline-block" }}>{cur.meta}</span></div>
           <CtaLink style={{ pointerEvents: "auto", display: "inline-flex", alignItems: "center", gap: 4, minHeight: 40, padding: "0 8px", fontSize: 13, fontWeight: 500 }}>
-            {cur.cta}<Chevron size={12} />
+            <span data-line="caption-cta">{cur.cta}</span><Chevron size={12} />
           </CtaLink>
         </div>
 
         {n > 1 && (
           <div style={{ position: "absolute", left: "50%", bottom: 36, transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: 18 }}>
             <button className="navbtn" onClick={() => go(-1)} aria-label="Previous" style={navBtn}><Chevron dir="left" /></button>
-            <span style={{ minWidth: 56, textAlign: "center", fontSize: 13, color: "#6e6e73", fontVariantNumeric: "tabular-nums" }}>{pad(idx + 1)} / {pad(n)}</span>
+            <span data-solid="" style={{ minWidth: 56, textAlign: "center", fontSize: 13, color: "#6e6e73", fontVariantNumeric: "tabular-nums" }}>{pad(idx + 1)} / {pad(n)}</span>
             <button className="navbtn" onClick={() => go(1)} aria-label="Next" style={navBtn}><Chevron /></button>
           </div>
         )}

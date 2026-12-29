@@ -17,6 +17,15 @@ npm run dev
 - **New interaction:** add it to `pieces` in `lib/content.ts`, then add a branch for its `kind` in `components/Demo.tsx` (a looping version for the gallery and a live one for its page). The agent passport in `components/passport/` is the example.
 - **New write-up:** copy the `agent-passport` entry in `components/process/writeups.tsx`. Pieces without a write-up show "Write-up coming soon".
 
+## Stickman and sound
+
+`components/stickman`: the guitar player on the homepage.
+
+- `Stickman.tsx`: the speaker button, the tooltip, and when he moves (`SETTLE` is how long people have to stop scrolling first).
+- `figure.ts`: how he's drawn and animated, and how he picks a line to stand by. Mark text he can stand beside with `data-line`, and things he shouldn't cover with `data-solid`.
+- `song.ts`: his song, Drift, written as notes and mixed in code. It runs in a worker (`song.worker.ts`).
+- `taps.ts` and `sound.ts`: the interface sounds, played with [ruido](https://www.npmjs.com/package/@anaarsonist/ruido). Sound always starts off.
+
 ## Newsletter
 
 `app/actions/subscribe.ts` adds the email to Loops and sends the welcome email (`emails/WelcomeEmail.tsx`) through Resend from hello@kevinodeyemi.com. Set these in Vercel (Project, Settings, Environment Variables):

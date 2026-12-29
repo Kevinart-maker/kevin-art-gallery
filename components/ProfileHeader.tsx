@@ -29,7 +29,7 @@ export default function ProfileHeader({ variant }: { variant: "home" | "me" }) {
         transition={profileMorphTransition}
         style={{ fontSize: 15, fontWeight: 500, width: "fit-content" }}
       >
-        {site.name}
+        <span data-line="" style={{ display: "block" }}>{site.name}</span>
       </motion.div>
       <div
         style={{
@@ -46,7 +46,7 @@ export default function ProfileHeader({ variant }: { variant: "home" | "me" }) {
           transition={profileMorphTransition}
           style={{ display: "inline-block" }}
         >
-          {site.role}
+          <span data-solid="">{site.role}</span>
         </motion.span>
         {isMe && (
           <motion.span

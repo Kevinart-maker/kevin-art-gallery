@@ -62,15 +62,26 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .cols { display: flex; gap: 88px; align-items: flex-start; }
 .col-still { flex: 0 0 300px; position: sticky; top: 28px; }
 .col-main { flex: 1; min-width: 0; }
-.low { padding: 32px 0 64px; }
-.low > h2 { flex: 0 0 300px; margin: 10px 0 0; font-size: 13px; font-weight: 500; color: var(--muted); }
+/* work, writing and newsletter: a long pause after the last project, then one stack with even gaps */
+.rest { display: flex; flex-direction: column; gap: 72px; margin-top: 200px; font-size: 15px; line-height: 1.5; }
+.rest h2 { margin: 0 0 14px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.rest section { scroll-margin-top: 48px; }
+.rest a:hover { color: var(--ink); }
+.jobs { max-width: 340px; margin: -9px 0; } /* as wide as the email field below, so names and roles read as pairs */
+.jobs .row { padding: 9px 0; }
+.posts { display: flex; flex-direction: column; gap: 16px; }
+.post { display: flex; align-items: center; gap: 14px; width: fit-content; line-height: 1.45; }
+.post-page { flex: none; width: 46px; height: 53px; padding: 5px; border-radius: 9px; background: #f7f7f8; box-shadow: inset 0 0 0 1px #e8e8ec; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.post:hover .post-page { transform: translateY(-2px); }
+.post-page i { display: block; width: 32px; height: 5px; margin-top: 6px; border-radius: 3px; background: #e2e2e7; }
+.post-page i:first-child { width: auto; height: 21px; margin: 0; border-radius: 4px; }
+.post-page i:nth-child(2) { width: 24px; }
 @media (max-width: 860px) {
   .home-wrap { padding: 0 24px; }
   .cols { flex-direction: column; gap: 56px; }
   .col-still { position: static; flex: none; width: 100%; }
   .col-main { width: 100%; }
-  .low { gap: 8px; padding: 16px 0 40px; }
-  .low > h2 { flex: none; }
+  .rest { gap: 64px; margin-top: 136px; }
 }
 /* the list under the intro: whatever isn't on screen fades back */
 .pick { display: flex; justify-content: space-between; gap: 20px; width: 100%; padding: 7px 0; border: none; background: transparent; font-size: 15px; text-align: left; cursor: pointer; transition: opacity .3s ease; }

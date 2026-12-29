@@ -28,9 +28,9 @@ const items: Item[] = [
 
 /**
  * The top of the homepage: the intro stays put on the left while the work scrolls past on the right,
- * and the list under the intro follows whichever piece is on screen.
+ * and the list under the intro follows whichever piece is on screen. `after` sits under the work, in the same column.
  */
-export default function SelectedWork({ children }: { children: React.ReactNode }) {
+export default function SelectedWork({ children, after }: { children: React.ReactNode; after?: React.ReactNode }) {
   const works = useRef<(HTMLElement | null)[]>([]);
   const [current, setCurrent] = useState(0);
 
@@ -65,7 +65,8 @@ export default function SelectedWork({ children }: { children: React.ReactNode }
           </button>
         ))}
       </aside>
-      <div id="work" className="col-main" style={{ display: "flex", flexDirection: "column", gap: 88, scrollMarginTop: 48 }}>
+      <div className="col-main">
+      <div id="work" style={{ display: "flex", flexDirection: "column", gap: 88, scrollMarginTop: 48 }}>
         {items.map((it, i) => (
           <Link key={it.key} href={it.href} onClick={() => sound.play("open")} ref={(el) => { works.current[i] = el; }} className="work-item">
             <span className="work-pic" style={{ aspectRatio: it.ratio }}>{it.render}</span>
@@ -79,6 +80,8 @@ export default function SelectedWork({ children }: { children: React.ReactNode }
             </span>
           </Link>
         ))}
+      </div>
+      {after}
       </div>
     </div>
   );
